@@ -11,7 +11,7 @@ import {
   Headphones,
   Users,
 } from 'lucide-react';
-import MiniAppShell from './home/MiniAppShell';
+import { useMiniAppShell } from './home/MiniAppShell';
 import AquaWaveAccent from './home/AquaWaveAccent';
 import { PARK_INFO, OFFICIAL_WEBSITE_URL } from '../data/homepageData';
 
@@ -70,15 +70,15 @@ const SOCIAL_BADGE_COLORS = {
 };
 
 export default function MorePage() {
+  const { openTimings } = useMiniAppShell();
+
   const scrollToPlanVisit = () => {
     const el = document.getElementById('plan-visit');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
-    <MiniAppShell>
-      {({ openTimings }) => (
-        <>
+    <>
           {/* Hero Banner — Explore More! */}
           <section
             aria-label="Explore more at Lighthouse"
@@ -340,8 +340,6 @@ export default function MorePage() {
               </div>
             </div>
           </section>
-        </>
-      )}
-    </MiniAppShell>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { motion as Motion, useReducedMotion } from 'framer-motion';
 import { Home, Star, Ticket, MoreHorizontal } from 'lucide-react';
 
 const NAV_ITEMS = [
@@ -11,6 +12,7 @@ const NAV_ITEMS = [
 
 export default function BottomNav() {
   const location = useLocation();
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <nav
@@ -30,11 +32,17 @@ export default function BottomNav() {
                 isActive ? 'text-[#075DE0]' : 'text-[#082B66] hover:text-[#075DE0]'
               }`}
             >
-              <Icon
-                className="w-[22px] h-[22px]"
-                fill={isActive && fillOnActive ? '#075DE0' : 'none'}
-                strokeWidth={isActive ? 2 : 1.9}
-              />
+              <Motion.span
+                animate={{ scale: isActive && !prefersReducedMotion ? 1.08 : 1 }}
+                transition={{ type: 'spring', stiffness: 450, damping: 28 }}
+                className="flex items-center justify-center"
+              >
+                <Icon
+                  className="w-[22px] h-[22px]"
+                  fill={isActive && fillOnActive ? '#075DE0' : 'none'}
+                  strokeWidth={isActive ? 2 : 1.9}
+                />
+              </Motion.span>
               <span
                 className={`text-[11px] leading-none ${
                   isActive ? 'font-bold' : 'font-medium'
@@ -43,7 +51,13 @@ export default function BottomNav() {
                 {label}
               </span>
               {isActive && (
-                <span
+                <Motion.span
+                  layoutId="bottomNavIndicator"
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0.01 }
+                      : { type: 'spring', stiffness: 420, damping: 32 }
+                  }
                   aria-hidden="true"
                   className="absolute bottom-0 w-10 h-[3px] rounded-t-full bg-[#075DE0]"
                 />

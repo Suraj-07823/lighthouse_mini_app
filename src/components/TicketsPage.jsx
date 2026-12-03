@@ -8,7 +8,6 @@ import {
   Smartphone,
   ShieldCheck,
 } from 'lucide-react';
-import MiniAppShell from './home/MiniAppShell';
 import AquaWaveAccent from './home/AquaWaveAccent';
 import {
   TICKET_PACKAGES_DATA,
@@ -30,9 +29,7 @@ export default function TicketsPage() {
   };
 
   return (
-    <MiniAppShell>
-      {() => (
-        <>
+    <>
           {/* Hero Banner */}
           <section
             aria-label="Tickets and packages hero"
@@ -200,8 +197,6 @@ export default function TicketsPage() {
               })}
             </div>
           </section>
-        </>
-      )}
-    </MiniAppShell>
+    </>
   );
 }

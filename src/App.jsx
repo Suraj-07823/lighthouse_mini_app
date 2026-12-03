@@ -11,6 +11,7 @@ import HomePage from './components/HomePage';
 import OffersPage from './components/OffersPage';
 import TicketsPage from './components/TicketsPage';
 import MorePage from './components/MorePage';
+import MiniAppShell from './components/home/MiniAppShell';
 import GalleryPage from './components/GalleryPage';
 import ContactPage from './components/ContactPage';
 import JournalPage from './components/JournalPage';
@@ -32,11 +33,14 @@ const AmusementParkPage = lazy(() => import('./components/AmusementParkPage'));
 const AdminLogin = lazy(() => import('./components/AdminLogin'));
 const AdminEditor = lazy(() => import('./components/AdminEditor'));
 
+const MINI_APP_PATHS = ['/', '/offers', '/tickets', '/more'];
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   const lenis = useLenis();
 
   useEffect(() => {
+    if (MINI_APP_PATHS.includes(pathname)) return;
     if (lenis) {
       lenis.scrollTo(0, { immediate: true });
     } else {
@@ -50,13 +54,19 @@ function ScrollToTop() {
 function AppShell({ children }) {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith('/admin');
-  const isLightMiniApp = ['/', '/offers', '/tickets', '/more'].includes(location.pathname);
+  const isLightMiniApp = MINI_APP_PATHS.includes(location.pathname);
 
   if (isLightMiniApp) {
     return (
       <div className="bg-[#F3F8FF] min-h-screen text-[#102B5C] selection:bg-[#075DE0] selection:text-white font-sans">
-        <ScrollToTop />
-        {children}
+        <MiniAppShell>
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/offers" element={<OffersPage />} />
+            <Route path="/tickets" element={<TicketsPage />} />
+            <Route path="/more" element={<MorePage />} />
+          </Routes>
+        </MiniAppShell>
       </div>
     );
   }

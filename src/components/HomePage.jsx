@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import MiniAppShell from './home/MiniAppShell';
+import { useMiniAppShell } from './home/MiniAppShell';
 import HeroBanner from './home/HeroBanner';
 import BookingPanel from './home/BookingPanel';
 import MenuShortcuts from './home/MenuShortcuts';
@@ -8,8 +8,7 @@ import ExperiencesStrip from './home/ExperiencesStrip';
 import SocialAndLocationCards from './home/SocialAndLocationCards';
 
 export default function HomePage() {
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [timingsOpen, setTimingsOpen] = useState(false);
+  const { openDrawer, openTimings } = useMiniAppShell();
 
   const [visitDate, setVisitDate] = useState('');
   const [adults, setAdults] = useState(2);
@@ -23,46 +22,35 @@ export default function HomePage() {
   };
 
   return (
-    <MiniAppShell
-      drawerOpen={drawerOpen}
-      onOpenDrawer={() => setDrawerOpen(true)}
-      onCloseDrawer={() => setDrawerOpen(false)}
-      timingsOpen={timingsOpen}
-      onOpenTimings={() => setTimingsOpen(true)}
-      onCloseTimings={() => setTimingsOpen(false)}
-    >
-      {() => (
-        <>
-          {/* 2. Hero Promotional Banner */}
-          <HeroBanner />
+    <>
+      {/* 2. Hero Promotional Banner */}
+      <HeroBanner />
 
-          {/* 3. Visit Date & Guests Booking Panel */}
-          <BookingPanel
-            visitDate={visitDate}
-            onVisitDateChange={setVisitDate}
-            adults={adults}
-            childrenCount={childrenCount}
-            onAdultsChange={setAdults}
-            onChildrenChange={setChildrenCount}
-          />
+      {/* 3. Visit Date & Guests Booking Panel */}
+      <BookingPanel
+        visitDate={visitDate}
+        onVisitDateChange={setVisitDate}
+        adults={adults}
+        childrenCount={childrenCount}
+        onAdultsChange={setAdults}
+        onChildrenChange={setChildrenCount}
+      />
 
-          {/* 4. Menu Shortcut Grid (8 items) */}
-          <MenuShortcuts
-            onViewAll={() => setDrawerOpen(true)}
-            onTimingsClick={() => setTimingsOpen(true)}
-            onScrollToSection={scrollToSection}
-          />
+      {/* 4. Menu Shortcut Grid (8 items) */}
+      <MenuShortcuts
+        onViewAll={openDrawer}
+        onTimingsClick={openTimings}
+        onScrollToSection={scrollToSection}
+      />
 
-          {/* 5. Our Attractions + Book Online Pay Less strip */}
-          <AttractionsSection />
+      {/* 5. Our Attractions + Book Online Pay Less strip */}
+      <AttractionsSection />
 
-          {/* 6. Experiences Promotional Strip */}
-          <ExperiencesStrip />
+      {/* 6. Experiences Promotional Strip */}
+      <ExperiencesStrip />
 
-          {/* 7 & 8. Follow Us & Our Location Cards */}
-          <SocialAndLocationCards />
-        </>
-      )}
-    </MiniAppShell>
+      {/* 7 & 8. Follow Us & Our Location Cards */}
+      <SocialAndLocationCards />
+    </>
   );
 }

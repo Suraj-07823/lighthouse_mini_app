@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ArrowRight, Gift } from 'lucide-react';
-import MiniAppShell from './home/MiniAppShell';
 import {
   OFFERS_FILTER_TABS,
   GENERAL_OFFERS_DATA,
@@ -21,9 +20,7 @@ export default function OffersPage() {
   };
 
   return (
-    <MiniAppShell>
-      {() => (
-        <>
+    <>
           {/* Hero Banner */}
           <section
             aria-label="Special offers hero"
@@ -181,8 +178,6 @@ export default function OffersPage() {
               </a>
             </div>
           </section>
-        </>
-      )}
-    </MiniAppShell>
+    </>
   );
 }
