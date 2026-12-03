@@ -1,13 +1,12 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, MapPin, Clock, ChevronRight, Ticket } from 'lucide-react';
-import { DRAWER_LINKS, PARK_INFO } from '../../data/homepageData';
+import { DRAWER_LINKS, PARK_INFO, OFFICIAL_WEBSITE_URL } from '../../data/homepageData';
 
 export default function BrandHeader({
   isDrawerOpen,
   onOpenDrawer,
   onCloseDrawer,
-  onBookClick,
   onTimingsClick,
 }) {
   const location = useLocation();
@@ -23,8 +22,8 @@ export default function BrandHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-30 bg-[#F3F8FF]/95 backdrop-blur-md border-b border-[#DCE8F6]/70">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 lg:h-[72px] flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-30 bg-gradient-to-b from-white via-[#F6FAFF] to-[#EEF6FF]/95 backdrop-blur-md border-b border-[#DCE8F6]/60">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-14 sm:h-16 lg:h-[72px] flex items-center justify-between gap-4">
           {/* Official Lighthouse Logo */}
           <Link
             to="/"
@@ -45,10 +44,10 @@ export default function BrandHeader({
             {[
               { label: 'Home', to: '/' },
               { label: 'Offers', to: '/offers' },
+              { label: 'Tickets', to: '/tickets' },
               { label: 'Attractions', to: '/aqua-park' },
-              { label: 'Experiences', to: '/family-picnic' },
               { label: 'Gallery', to: '/gallery' },
-              { label: 'Contact Us', to: '/contact' },
+              { label: 'More', to: '/more' },
             ].map((item) => {
               const active = location.pathname === item.to;
               return (
@@ -72,20 +71,21 @@ export default function BrandHeader({
             <button
               type="button"
               onClick={onTimingsClick}
-              className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#DDF1FF] hover:bg-[#cbe7fd] text-[#082B66] text-[13px] font-semibold transition-colors"
+              className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#DDF1FF] hover:bg-[#cbe7fd] text-[#082B66] text-[13px] font-semibold transition-colors cursor-pointer"
             >
               <Clock className="w-4 h-4 text-[#075DE0]" />
               Timings
             </button>
 
-            <button
-              type="button"
-              onClick={onBookClick}
+            <a
+              href={OFFICIAL_WEBSITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFD21A] hover:bg-[#f5c400] text-[#082B66] text-[13px] font-bold shadow-[0_4px_12px_rgba(8,43,102,0.14)] transition-colors"
             >
               <Ticket className="w-4 h-4" />
               Book Tickets
-            </button>
+            </a>
 
             <button
               type="button"
@@ -130,20 +130,19 @@ export default function BrandHeader({
               </button>
             </div>
 
-            {/* Quick Booking CTA inside drawer */}
+            {/* Official Website Booking CTA inside drawer */}
             <div className="px-4 pt-4">
-              <button
-                type="button"
-                onClick={() => {
-                  onCloseDrawer();
-                  onBookClick();
-                }}
-                className="w-full py-3 px-4 rounded-full text-white font-heading font-bold text-sm flex items-center justify-center gap-2 shadow-[0_8px_18px_rgba(240,32,120,0.28)] cursor-pointer"
+              <a
+                href={OFFICIAL_WEBSITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onCloseDrawer}
+                className="w-full py-3 px-4 rounded-full text-white font-heading font-bold text-sm flex items-center justify-center gap-2 shadow-[0_8px_18px_rgba(240,32,120,0.28)]"
                 style={{ background: 'linear-gradient(90deg, #F02078 0%, #FF7A16 100%)' }}
               >
                 <Ticket className="w-4 h-4" />
-                Book Tickets Now
-              </button>
+                Book Tickets on Website
+              </a>
             </div>
 
             {/* Links list */}

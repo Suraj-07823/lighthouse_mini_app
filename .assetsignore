@@ -1,0 +1,5 @@
+# Ignore large archives and raw media from Cloudflare Assets
+*.MOV
+*.mov
+*.zip
+*.tar.gz

@@ -1,14 +1,18 @@
 /**
- * Verified homepage configuration & content for Lighthouse Waterpark & Resort.
+ * Verified configuration & informational content for Lighthouse Waterpark & Resort Mini App.
  * All business facts, timings, contact numbers, social profiles, and map coordinates
- * are sourced directly from the existing project codebase (never fabricated).
+ * are sourced directly from the main Lighthouse Waterpark project.
+ * Booking & payment actions redirect directly to https://lighthousewaterpark.com/.
  */
+
+export const OFFICIAL_WEBSITE_URL = 'https://lighthousewaterpark.com/';
 
 export const PARK_INFO = {
   brandName: 'Lighthouse',
   descriptor: 'WATERPARK & RESORT',
   tagline: 'Make Memories, Splash Together!',
   logoSrc: '/assets/Home/images/logo.png',
+  officialWebsite: OFFICIAL_WEBSITE_URL,
   addressShort: 'NH 44, Mansar, Nagpur',
   addressFull: 'NH 44, Mansar, Nagpur, Maharashtra - 441105',
   corporateOffice: 'Suryakiran Complex, Plot No.1, Opposite VNIT Main Gate, Bajaj Nagar, Nagpur - 440010',
@@ -55,12 +59,6 @@ export const PARK_INFO = {
   ],
 };
 
-/**
- * Editable hero promotional slides.
- * Uses genuine Lighthouse Waterpark photographs from /public/assets/.
- * Note: Exact studio family-raft hero composite from the mockup is not present in the repo;
- * replaced with authentic Lighthouse slides & pool photography.
- */
 export const HERO_SLIDES = [
   {
     id: 'midweek-magic',
@@ -76,7 +74,7 @@ export const HERO_SLIDES = [
   },
   {
     id: 'splash-happiness',
-    eyebrow: "INDIA'S FAVOURITE WATERPARK",
+    eyebrow: "NAGPUR'S FAVOURITE WATERPARK",
     headlineTop: 'Splash Into',
     headlineHighlight: 'Happiness',
     description: 'Fun for everyone, all day long at NH 44, Mansar, Nagpur.',
@@ -103,7 +101,7 @@ export const HERO_SLIDES = [
 export const MENU_SHORTCUTS = [
   { id: 'home', label: 'Home', action: 'home' },
   { id: 'offers', label: 'Offers', to: '/offers' },
-  { id: 'tickets', label: 'Tickets', action: 'book' },
+  { id: 'tickets', label: 'Tickets', to: '/tickets' },
   { id: 'attractions', label: 'Attractions', action: 'scroll-attractions' },
   { id: 'timings', label: 'Timings', action: 'timings' },
   { id: 'location', label: 'Location', action: 'scroll-location' },
@@ -111,11 +109,6 @@ export const MENU_SHORTCUTS = [
   { id: 'contact', label: 'Contact Us', to: '/contact' },
 ];
 
-/**
- * Genuine Lighthouse attractions cards.
- * Note: Dedicated close-up Wave Pool wave-machine photo is missing in the repo;
- * genuine Lighthouse waterfall pool photograph (/assets/Common/images/waterPark.webp) is used cleanly.
- */
 export const ATTRACTIONS_DATA = [
   {
     id: 'water-slides',
@@ -167,9 +160,106 @@ export const EXPERIENCES_DATA = [
   },
 ];
 
+export const OFFERS_FILTER_TABS = [
+  { id: 'all', label: 'All Offers' },
+  { id: 'family', label: 'Family' },
+  { id: 'couple', label: 'Couple' },
+  { id: 'group', label: 'Group' },
+];
+
+export const GENERAL_OFFERS_DATA = [
+  {
+    id: 'midweek-magic',
+    badge: 'Best Deal',
+    badgeClass: 'bg-[#FFE4EF] text-[#F02078]',
+    category: 'family',
+    title: 'Midweek Magic',
+    highlight: '10% Off',
+    subtitle: 'Mon – Thu | Waterpark Bookings',
+    image: '/assets/Gallery/optimized/DJI_20260211151326_0150_D.webp',
+    alt: 'Guests enjoying water slides at Lighthouse Waterpark',
+    href: OFFICIAL_WEBSITE_URL,
+  },
+  {
+    id: 'family-fun-combo',
+    badge: 'Family Pack',
+    badgeClass: 'bg-[#FFF0DB] text-[#E66300]',
+    category: 'family',
+    title: 'Family Fun Combo',
+    highlight: 'Park + Meals & Bird Park',
+    subtitle: 'Waterpark, Wave Pool & Buffet Options',
+    image: '/assets/Common/images/waterPark.webp',
+    alt: 'Families splashing in Lighthouse Waterpark pool',
+    href: `${OFFICIAL_WEBSITE_URL}family-picnic`,
+  },
+  {
+    id: 'couple-special',
+    badge: 'Couple Offer',
+    badgeClass: 'bg-[#FFE4EF] text-[#F02078]',
+    category: 'couple',
+    title: 'Monday Couple Offer',
+    highlight: 'Buy 1 Get 1 Free',
+    subtitle: 'Valid on Mondays · Check live terms online',
+    image: '/assets/Resort/images/Resort.webp',
+    alt: 'Poolside resort getaway at Lighthouse Waterpark & Resort',
+    href: OFFICIAL_WEBSITE_URL,
+  },
+  {
+    id: 'school-picnic',
+    badge: 'Group Package',
+    badgeClass: 'bg-[#FFF0DB] text-[#E66300]',
+    category: 'group',
+    title: 'School & Group Picnics',
+    highlight: 'Special Group Rates',
+    subtitle: 'Guided Bird Park, rides & hygienic meals',
+    image: '/assets/Gallery/optimized/P1106739.webp',
+    alt: 'Kids splash zone and group play area at Lighthouse Waterpark',
+    href: `${OFFICIAL_WEBSITE_URL}school-picnic`,
+  },
+];
+
+export const TICKET_PACKAGES_DATA = [
+  {
+    id: 'waterpark-entry',
+    title: 'Waterpark Entry',
+    description: 'Access to 20+ water slides, Wave Pool, Kids Splash Zone & Rain Dance.',
+    meta: '10:00 AM – 4:00 PM',
+    image: '/assets/Gallery/optimized/DJI_20260211150233_0117_D.webp',
+    alt: 'Waterpark Entry slides at Lighthouse Waterpark',
+    href: OFFICIAL_WEBSITE_URL,
+  },
+  {
+    id: 'combo-day-pass',
+    title: 'All-Park & Dining Pass',
+    description: 'Waterpark + Amusement Park + Suvi Bird Park & optional buffet lunch.',
+    meta: 'Full-Day Access',
+    image: '/assets/Common/images/waterPark.webp',
+    alt: 'Lighthouse Waterpark and waterfall pool',
+    href: OFFICIAL_WEBSITE_URL,
+  },
+  {
+    id: 'resort-group-package',
+    title: 'Resort & Group Packages',
+    description: 'Day outing rooms, school picnics, family gatherings & corporate events.',
+    meta: 'Custom Outings',
+    image: '/assets/Resort/images/Resort.webp',
+    alt: 'Lighthouse Resort pool and rooms',
+    href: OFFICIAL_WEBSITE_URL,
+  },
+];
+
+export const WHY_BOOK_ONLINE = [
+  { id: 'instant', label: 'Instant Booking' },
+  { id: 'deals', label: 'Official Deals' },
+  { id: 'mobile', label: 'Mobile Entry' },
+  { id: 'secure', label: 'Official Portal' },
+];
+
 export const DRAWER_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Offers & Deals', to: '/offers' },
+  { label: 'Tickets & Packages', to: '/tickets' },
+  { label: 'More & Support', to: '/more' },
   { label: 'Aqua Park & Mermaid Show', to: '/aqua-park' },
   { label: 'Amusement Park', to: '/amusement-park' },
   { label: 'Suvi Bird Park', to: '/bird-park' },

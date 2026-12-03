@@ -9,15 +9,15 @@ export default function HeroBanner() {
 
   return (
     <section aria-label="Featured promotion" className="w-full lg:max-w-[1200px] lg:mx-auto lg:px-6 lg:pt-3">
-      <div className="relative w-full h-[338px] sm:h-[380px] lg:h-[430px] overflow-hidden rounded-b-[28px] lg:rounded-[28px] shadow-[0_8px_22px_rgba(8,43,102,0.10)] bg-[#082B66]">
+      <div className="relative w-full h-[304px] sm:h-[368px] lg:h-[430px] overflow-hidden rounded-b-[28px] lg:rounded-[28px] shadow-[0_8px_22px_rgba(8,43,102,0.10)] bg-[#082B66]">
         {/* Hero Waterpark Photograph */}
         <img
           src={activeSlide.image}
           alt={activeSlide.imageAlt}
           loading="eager"
-          fetchPriority="high"
+          fetchpriority="high"
           style={{ objectPosition: activeSlide.imagePosition || 'center center' }}
-          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
+          className="absolute inset-0 w-full h-full object-cover brightness-[1.08] saturate-[1.12] transition-opacity duration-300"
         />
 
         {/* Subtle navy readability gradient on left side only */}
@@ -26,16 +26,16 @@ export default function HeroBanner() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(96deg, rgba(8, 43, 102, 0.82) 0%, rgba(8, 43, 102, 0.56) 44%, rgba(8, 43, 102, 0.14) 76%, rgba(8, 43, 102, 0.04) 100%)',
+              'linear-gradient(98deg, rgba(8, 43, 102, 0.72) 0%, rgba(8, 43, 102, 0.42) 45%, rgba(8, 43, 102, 0.08) 76%, rgba(8, 43, 102, 0.0) 100%)',
           }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#082B66]/45 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#082B66]/40 to-transparent"
         />
 
         {/* Hero Copy */}
-        <div className="relative z-10 h-full flex flex-col justify-center px-5 sm:px-8 lg:px-12 pb-8 sm:pb-10 max-w-[330px] sm:max-w-[460px] lg:max-w-[540px]">
+        <div className="relative z-10 h-full flex flex-col justify-center px-5 sm:px-8 lg:px-12 pb-7 sm:pb-10 max-w-[330px] sm:max-w-[460px] lg:max-w-[540px]">
           {/* Yellow Eyebrow Badge */}
           <div className="inline-flex items-center gap-1.5 self-start bg-[#FFD21A] text-[#082B66] px-3 py-1 rounded-full shadow-sm mb-2.5">
             <Star className="w-3 h-3 fill-[#082B66] text-[#082B66] shrink-0" />

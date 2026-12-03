@@ -45,9 +45,9 @@ export default function MenuShortcuts({
   };
 
   return (
-    <section aria-labelledby="menu-heading" className="max-w-[1200px] mx-auto px-4 sm:px-6 mt-5 sm:mt-7">
+    <section aria-labelledby="menu-heading" className="max-w-[1200px] mx-auto px-4 sm:px-6 mt-4 sm:mt-6">
       {/* Heading Row */}
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex items-center justify-between mb-2.5 sm:mb-3">
         <h2
           id="menu-heading"
           className="font-heading font-bold text-[19px] sm:text-[22px] text-[#082B66] tracking-tight"
@@ -72,12 +72,12 @@ export default function MenuShortcuts({
 
           const tileClasses = isHome
             ? 'bg-[#075DE0] text-white shadow-[0_6px_16px_rgba(7,93,224,0.28)]'
-            : 'bg-[#E3F2FF] hover:bg-[#D6ECFF] text-[#082B66] shadow-[0_3px_10px_rgba(8,43,102,0.06)]';
+            : 'bg-gradient-to-b from-[#F5FAFF] to-[#E3F1FF] hover:from-[#EAF4FF] hover:to-[#D6ECFF] border border-white/80 text-[#082B66] shadow-[0_4px_12px_rgba(8,43,102,0.07)]';
 
           const inner = (
             <>
-              <span className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center">
-                <Icon className={`w-6 h-6 ${color}`} strokeWidth={2.1} />
+              <span className="w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center">
+                <Icon className={`w-[22px] h-[22px] sm:w-6 sm:h-6 ${color}`} strokeWidth={2.1} />
               </span>
               <span
                 className={`text-[11px] sm:text-[12px] font-semibold leading-tight text-center ${
@@ -94,7 +94,7 @@ export default function MenuShortcuts({
               <Link
                 key={item.id}
                 to={item.to}
-                className={`rounded-[18px] py-3 px-1.5 sm:py-3.5 flex flex-col items-center justify-center gap-1.5 transition-transform active:scale-95 ${tileClasses}`}
+                className={`rounded-[16px] sm:rounded-[18px] py-2.5 px-1 sm:py-3.5 flex flex-col items-center justify-center gap-1.5 transition-transform active:scale-95 ${tileClasses}`}
               >
                 {inner}
               </Link>
@@ -107,7 +107,7 @@ export default function MenuShortcuts({
               type="button"
               onClick={() => handleAction(item.action)}
               aria-current={isHome ? 'page' : undefined}
-              className={`rounded-[18px] py-3 px-1.5 sm:py-3.5 flex flex-col items-center justify-center gap-1.5 transition-transform active:scale-95 cursor-pointer ${tileClasses}`}
+              className={`rounded-[16px] sm:rounded-[18px] py-2.5 px-1 sm:py-3.5 flex flex-col items-center justify-center gap-1.5 transition-transform active:scale-95 cursor-pointer ${tileClasses}`}
             >
               {inner}
             </button>

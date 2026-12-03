@@ -8,6 +8,9 @@ import GenericPage from './components/GenericPage';
 import TravelPage from './components/TravelPage';
 import ServicePage from './components/ServicePage';
 import HomePage from './components/HomePage';
+import OffersPage from './components/OffersPage';
+import TicketsPage from './components/TicketsPage';
+import MorePage from './components/MorePage';
 import GalleryPage from './components/GalleryPage';
 import ContactPage from './components/ContactPage';
 import JournalPage from './components/JournalPage';
@@ -28,7 +31,6 @@ import FamilyPicnic from './Pages/FamilyPicnic/FamilyPicnic';
 const AmusementParkPage = lazy(() => import('./components/AmusementParkPage'));
 const AdminLogin = lazy(() => import('./components/AdminLogin'));
 const AdminEditor = lazy(() => import('./components/AdminEditor'));
-const OffersPage = lazy(() => import('./components/OffersPage'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -48,9 +50,9 @@ function ScrollToTop() {
 function AppShell({ children }) {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith('/admin');
-  const isLightHome = location.pathname === '/';
+  const isLightMiniApp = ['/', '/offers', '/tickets', '/more'].includes(location.pathname);
 
-  if (isLightHome) {
+  if (isLightMiniApp) {
     return (
       <div className="bg-[#F3F8FF] min-h-screen text-[#102B5C] selection:bg-[#075DE0] selection:text-white font-sans">
         <ScrollToTop />
@@ -206,6 +208,8 @@ function App() {
                 }
               />
               <Route path="/offers" element={<OffersPage />} />
+              <Route path="/tickets" element={<TicketsPage />} />
+              <Route path="/more" element={<MorePage />} />
               <Route path="/admin" element={<AdminLogin />} />
               <Route
                 path="/admin/editor"

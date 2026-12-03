@@ -9,7 +9,12 @@ export default function HomeWaveFooter() {
     <footer className="mt-7 sm:mt-10 relative overflow-hidden">
       {/* Subtle aqua-blue wave transition */}
       <div className="w-full overflow-hidden leading-none text-[#082B66]" aria-hidden="true">
-        <svg viewBox="0 0 1440 54" fill="none" className="w-full h-7 sm:h-11 preserve-3d">
+        <svg
+          viewBox="0 0 1440 54"
+          preserveAspectRatio="none"
+          fill="none"
+          className="block w-full h-7 sm:h-11"
+        >
           <path
             d="M0 24C240 52 480 4 720 26C960 48 1200 10 1440 28V54H0V24Z"
             fill="#087BEE"
@@ -23,7 +28,7 @@ export default function HomeWaveFooter() {
       </div>
 
       {/* Navy Wave Brand Sign-off (pb-24 keeps content clear of fixed bottom nav on mobile/tablet) */}
-      <div className="bg-[#082B66] text-white px-4 sm:px-6 pt-4 pb-24 lg:pb-8">
+      <div className="-mt-px bg-[#082B66] text-white px-4 sm:px-6 pt-4 pb-24 lg:pb-8">
         <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <img

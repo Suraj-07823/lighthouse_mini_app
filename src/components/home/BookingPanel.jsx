@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Calendar, Users, ChevronDown, Ticket, ArrowRight, Minus, Plus } from 'lucide-react';
+import { Calendar, Users, ChevronDown, Ticket, ArrowRight, Minus, Plus, ExternalLink } from 'lucide-react';
+import { OFFICIAL_WEBSITE_URL } from '../../data/homepageData';
 
 function getTodayISO() {
   const now = new Date();
@@ -32,23 +33,21 @@ export default function BookingPanel({
   childrenCount,
   onAdultsChange,
   onChildrenChange,
-  onSubmitBooking,
 }) {
   const [guestMenuOpen, setGuestMenuOpen] = useState(false);
   const [validationError, setValidationError] = useState('');
+  const [redirectNotice, setRedirectNotice] = useState(false);
   const dateInputRef = useRef(null);
   const guestBoxRef = useRef(null);
 
   const todayISO = getTodayISO();
 
-  // Ensure a real dynamic non-past default date on initial mount if none set
   useEffect(() => {
     if (!visitDate) {
       onVisitDateChange(getTomorrowISO());
     }
   }, [visitDate, onVisitDateChange]);
 
-  // Close guest popover on outside click or Escape
   useEffect(() => {
     if (!guestMenuOpen) return;
     const handleOutside = (e) => {
@@ -78,7 +77,7 @@ export default function BookingPanel({
         input.showPicker();
         return;
       } catch {
-        // Fallback to focus/click below
+        // Fallback below
       }
     }
     input.focus();
@@ -100,7 +99,8 @@ export default function BookingPanel({
     }
     setValidationError('');
     setGuestMenuOpen(false);
-    onSubmitBooking();
+    setRedirectNotice(true);
+    window.open(OFFICIAL_WEBSITE_URL, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -108,8 +108,8 @@ export default function BookingPanel({
       aria-label="Quick ticket booking"
       className="relative z-20 -mt-7 px-4 sm:px-6 max-w-[1200px] mx-auto"
     >
-      <div className="bg-white rounded-[24px] p-3.5 sm:p-4 lg:p-5 shadow-[0_12px_28px_rgba(8,43,102,0.14)] border border-[#DCE8F6]/80 max-w-[920px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_250px] gap-3 lg:gap-4 items-center">
+      <div className="bg-white rounded-[24px] p-3 sm:p-4 lg:p-5 shadow-[0_12px_28px_rgba(8,43,102,0.14)] border border-[#DCE8F6]/80 max-w-[920px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_250px] gap-2.5 sm:gap-3 lg:gap-4 items-center">
           {/* Upper row: Visit Date + No. of Guests */}
           <div className="grid grid-cols-2 divide-x divide-[#DCE8F6] items-center">
             {/* Visit Date Selector */}
@@ -134,7 +134,6 @@ export default function BookingPanel({
                 <ChevronDown className="w-4 h-4 text-[#587092] shrink-0" />
               </button>
 
-              {/* Accessible native date input layered over trigger on mobile/touch */}
               <input
                 ref={dateInputRef}
                 type="date"
@@ -143,6 +142,7 @@ export default function BookingPanel({
                 value={visitDate}
                 onChange={(e) => {
                   setValidationError('');
+                  setRedirectNotice(false);
                   onVisitDateChange(e.target.value);
                 }}
                 className="sr-only"
@@ -256,7 +256,7 @@ export default function BookingPanel({
             </div>
           </div>
 
-          {/* Lower row / Desktop right CTA: Book Tickets Now */}
+          {/* CTA: Redirect to official website */}
           <button
             type="button"
             onClick={handleBookNow}
@@ -272,6 +272,21 @@ export default function BookingPanel({
         {validationError && (
           <p role="alert" className="mt-2 text-xs font-medium text-[#E11D48] text-center">
             {validationError}
+          </p>
+        )}
+
+        {redirectNotice && (
+          <p role="status" className="mt-2 text-xs text-[#082B66] text-center flex items-center justify-center gap-1.5 flex-wrap">
+            <span>Continuing to official website:</span>
+            <a
+              href={OFFICIAL_WEBSITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#075DE0] hover:underline inline-flex items-center gap-1"
+            >
+              <span>lighthousewaterpark.com</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
           </p>
         )}
       </div>
