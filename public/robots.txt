@@ -1,0 +1,35 @@
+# robots.txt for Lighthouse Waterpark & Resort
+# Allow all standard search engines and generative AI engine crawlers
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/editor
+
+# Whitelist specific AI search bots explicitly
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/editor
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /admin/editor
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/editor
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/editor
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /admin/editor
+
+Sitemap: https://lighthousewaterpark.com/sitemap.xml

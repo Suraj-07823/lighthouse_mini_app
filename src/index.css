@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --color-navy: #082B66;
+  --color-blue: #075DE0;
+  --color-blue-bright: #087BEE;
+  --color-sky: #DDF1FF;
+  --color-sky-light: #F3F8FF;
+  --color-white: #FFFFFF;
+  --color-yellow: #FFD21A;
+  --color-pink: #F02078;
+  --color-orange: #FF7A16;
+  --color-text: #102B5C;
+  --color-muted: #587092;
+  --color-border: #DCE8F6;
+
+  --font-heading: "Poppins", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --radius-tile: 18px;
+  --radius-card: 22px;
+  --radius-panel: 28px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 8px 22px rgba(8, 43, 102, 0.10);
+  --shadow-panel: 0 12px 28px rgba(8, 43, 102, 0.14);
+
+  --page-gutter: 24px;
+  --content-max: 1200px;
+
+  /* Preserved variables for existing dark secondary routes */
+  --bg-color: #0c0c0c;
+  --text-color: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-sky-light);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom Utilities preserved for existing secondary routes */
+@layer utilities {
+  .glass-panel {
+    @apply backdrop-blur-md bg-white/5 border border-white/10;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(to right, #D4AF37, #FF6B35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+}
