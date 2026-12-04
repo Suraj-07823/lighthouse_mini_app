@@ -28,21 +28,23 @@ export default function HeroBanner() {
           loading="eager"
           fetchpriority="high"
           style={{ objectPosition: activeSlide.imagePosition || 'center center' }}
-          className="absolute inset-0 w-full h-full object-cover brightness-[1.1] saturate-[1.16] transition-opacity duration-300"
+          className="absolute inset-0 w-full h-full object-cover brightness-[1.03] saturate-[1.08] transition-opacity duration-300"
         />
 
-        {/* Localized light sky-blue / aqua readability gradient behind copy only (never full dark overlay) */}
+        {/* Subtle localized left contrast scrim keeping sunny sky & splash bright */}
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(96deg, rgba(14, 134, 244, 0.78) 0%, rgba(56, 188, 255, 0.46) 38%, rgba(141, 220, 255, 0.08) 68%, rgba(141, 220, 255, 0) 100%)',
+              activeIndex === 0
+                ? 'linear-gradient(96deg, rgba(7, 95, 229, 0.56) 0%, rgba(22, 136, 245, 0.24) 38%, rgba(141, 220, 255, 0) 64%)'
+                : 'linear-gradient(96deg, rgba(14, 134, 244, 0.78) 0%, rgba(56, 188, 255, 0.46) 38%, rgba(141, 220, 255, 0.08) 68%, rgba(141, 220, 255, 0) 100%)',
           }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#08245F]/28 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#08245F]/22 to-transparent"
         />
 
         {/* Hero Copy */}

@@ -69,9 +69,9 @@ export const HERO_SLIDES = [
     ctaLabel: 'Book Now',
     ctaHref: OFFICIAL_WEBSITE_URL,
     isExternal: true,
-    image: '/assets/Gallery/optimized/DJI_20260211151326_0150_D.webp',
-    imageAlt: 'Guests riding down yellow and blue water slides at Lighthouse Waterpark & Resort',
-    imagePosition: '68% 40%',
+    image: '/assets/Home/images/hero-splash.png',
+    imageAlt: 'Boy splashing joyfully beneath bright blue sky and colorful water slides at Lighthouse Waterpark',
+    imagePosition: '76% 42%',
   },
   {
     id: 'splash-happiness',
