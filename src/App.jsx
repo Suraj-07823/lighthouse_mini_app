@@ -58,7 +58,7 @@ function AppShell({ children }) {
 
   if (isLightMiniApp) {
     return (
-      <div className="bg-[#F3F8FF] min-h-screen text-[#102B5C] selection:bg-[#075DE0] selection:text-white font-sans">
+      <div className="bg-[#F5F9FF] min-h-screen text-[#08245F] selection:bg-[#075FE5] selection:text-white font-sans">
         <MiniAppShell>
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<HomePage />} />

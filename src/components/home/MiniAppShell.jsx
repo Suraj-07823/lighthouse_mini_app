@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion as Motion, useReducedMotion } from 'framer-motion';
-import { useLenis } from '@studio-freight/react-lenis';
 import BrandHeader from './BrandHeader';
 import HomeWaveFooter from './HomeWaveFooter';
 import BottomNav from './BottomNav';
@@ -14,9 +13,26 @@ const TAB_ORDER = {
   '/more': 3,
 };
 
+function getTomorrowISO() {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const year = tomorrow.getFullYear();
+  const month = String(tomorrow.getMonth() + 1).padStart(2, '0');
+  const day = String(tomorrow.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 const MiniAppShellContext = createContext({
   openDrawer: () => {},
   openTimings: () => {},
+  visitDate: '',
+  setVisitDate: () => {},
+  adults: 2,
+  setAdults: () => {},
+  childrenCount: 0,
+  setChildrenCount: () => {},
+  selectedPackageId: '',
+  setSelectedPackageId: () => {},
 });
 
 // eslint-disable-next-line react-refresh/only-export-components
@@ -27,7 +43,7 @@ export function useMiniAppShell() {
 const pageVariants = {
   enter: ({ direction, reduced }) => ({
     opacity: 0,
-    x: reduced ? 0 : direction * 28,
+    x: reduced ? 0 : direction * 24,
   }),
   center: {
     opacity: 1,
@@ -39,7 +55,7 @@ const pageVariants = {
   },
   exit: ({ direction, reduced }) => ({
     opacity: 0,
-    x: reduced ? 0 : direction * -20,
+    x: reduced ? 0 : direction * -18,
     transition: {
       duration: 0.14,
       ease: [0.4, 0, 1, 1],
@@ -49,11 +65,15 @@ const pageVariants = {
 
 export default function MiniAppShell({ children }) {
   const location = useLocation();
-  const lenis = useLenis();
   const prefersReducedMotion = useReducedMotion();
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [timingsOpen, setTimingsOpen] = useState(false);
+  const [visitDate, setVisitDate] = useState(() => getTomorrowISO());
+  const [adults, setAdults] = useState(2);
+  const [childrenCount, setChildrenCount] = useState(0);
+  const [selectedPackageId, setSelectedPackageId] = useState('');
+
   const [navState, setNavState] = useState({
     path: location.pathname,
     direction: 1,
@@ -69,16 +89,20 @@ export default function MiniAppShell({ children }) {
   }
 
   const handleExitComplete = () => {
-    if (lenis) {
-      lenis.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo(0, 0);
-    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const contextValue = {
     openDrawer: () => setDrawerOpen(true),
     openTimings: () => setTimingsOpen(true),
+    visitDate,
+    setVisitDate,
+    adults,
+    setAdults,
+    childrenCount,
+    setChildrenCount,
+    selectedPackageId,
+    setSelectedPackageId,
   };
 
   const transitionCustom = {
@@ -88,7 +112,7 @@ export default function MiniAppShell({ children }) {
 
   return (
     <MiniAppShellContext.Provider value={contextValue}>
-      <div className="min-h-screen bg-[#F3F8FF] text-[#102B5C] flex flex-col">
+      <div className="min-h-screen bg-[#F5F9FF] text-[#08245F] flex flex-col">
         <BrandHeader
           isDrawerOpen={drawerOpen}
           onOpenDrawer={() => setDrawerOpen(true)}

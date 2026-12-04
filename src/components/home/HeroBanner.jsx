@@ -1,73 +1,89 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Star } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { HERO_SLIDES } from '../../data/homepageData';
 
 export default function HeroBanner() {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeSlide = HERO_SLIDES[activeIndex] || HERO_SLIDES[0];
 
+  const ctaClasses =
+    'inline-flex items-center gap-2 bg-white hover:bg-[#EAF7FF] text-[#08245F] font-heading font-bold text-[13px] sm:text-[14px] px-5 py-2.5 min-h-[44px] rounded-full shadow-[0_6px_18px_rgba(8,36,95,0.22)] transition-colors';
+
   return (
-    <section aria-label="Featured promotion" className="w-full lg:max-w-[1200px] lg:mx-auto lg:px-6 lg:pt-3">
-      <div className="relative w-full h-[304px] sm:h-[368px] lg:h-[430px] overflow-hidden rounded-b-[28px] lg:rounded-[28px] shadow-[0_8px_22px_rgba(8,43,102,0.10)] bg-[#082B66]">
-        {/* Hero Waterpark Photograph */}
+    <section
+      aria-label="Featured promotion"
+      className="w-full lg:max-w-[1200px] lg:mx-auto lg:px-6 lg:pt-3"
+    >
+      <div
+        className="relative w-full h-[300px] sm:h-[368px] lg:h-[420px] overflow-hidden rounded-b-[28px] lg:rounded-[28px] shadow-[0_8px_22px_rgba(8,36,95,0.10)]"
+        style={{
+          background: 'linear-gradient(125deg, #1688F5 0%, #3AC2FF 55%, #8DDCFF 100%)',
+        }}
+      >
+        {/* Bright Daylight Waterpark Photography */}
         <img
           src={activeSlide.image}
           alt={activeSlide.imageAlt}
           loading="eager"
           fetchpriority="high"
           style={{ objectPosition: activeSlide.imagePosition || 'center center' }}
-          className="absolute inset-0 w-full h-full object-cover brightness-[1.08] saturate-[1.12] transition-opacity duration-300"
+          className="absolute inset-0 w-full h-full object-cover brightness-[1.1] saturate-[1.16] transition-opacity duration-300"
         />
 
-        {/* Subtle navy readability gradient on left side only */}
+        {/* Localized light sky-blue / aqua readability gradient behind copy only (never full dark overlay) */}
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(98deg, rgba(8, 43, 102, 0.72) 0%, rgba(8, 43, 102, 0.42) 45%, rgba(8, 43, 102, 0.08) 76%, rgba(8, 43, 102, 0.0) 100%)',
+              'linear-gradient(96deg, rgba(14, 134, 244, 0.78) 0%, rgba(56, 188, 255, 0.46) 38%, rgba(141, 220, 255, 0.08) 68%, rgba(141, 220, 255, 0) 100%)',
           }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#082B66]/40 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#08245F]/28 to-transparent"
         />
 
         {/* Hero Copy */}
-        <div className="relative z-10 h-full flex flex-col justify-center px-5 sm:px-8 lg:px-12 pb-7 sm:pb-10 max-w-[330px] sm:max-w-[460px] lg:max-w-[540px]">
-          {/* Yellow Eyebrow Badge */}
-          <div className="inline-flex items-center gap-1.5 self-start bg-[#FFD21A] text-[#082B66] px-3 py-1 rounded-full shadow-sm mb-2.5">
-            <Star className="w-3 h-3 fill-[#082B66] text-[#082B66] shrink-0" />
-            <span className="font-heading font-bold text-[10px] sm:text-[11px] uppercase tracking-[0.06em]">
-              {activeSlide.eyebrow}
-            </span>
-          </div>
+        <div className="relative z-10 h-full flex flex-col justify-center px-5 sm:px-8 lg:px-12 pb-8 sm:pb-10 max-w-[300px] sm:max-w-[460px] lg:max-w-[540px]">
+          {/* Tilted Yellow Promotional Ribbon */}
+          <span className="inline-block self-start -rotate-2 bg-[#FFD21F] text-[#08245F] font-heading font-extrabold text-[11px] sm:text-[12px] tracking-[0.02em] px-3.5 py-1 rounded-xl shadow-[0_4px_12px_rgba(8,36,95,0.2)] mb-2.5">
+            {activeSlide.ribbon}
+          </span>
 
-          {/* Headline */}
-          <h1 className="font-heading font-extrabold text-[28px] sm:text-[36px] lg:text-[44px] leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_2px_8px_rgba(8,43,102,0.45)]">
-            <span className="block">{activeSlide.headlineTop}</span>
-            <span className="block text-[#FFD21A]">{activeSlide.headlineHighlight}</span>
+          {/* Bold Promotional Headline */}
+          <h1 className="font-heading font-extrabold text-[34px] sm:text-[44px] lg:text-[52px] leading-[1.02] tracking-[-0.025em] text-white drop-shadow-[0_2px_10px_rgba(8,36,95,0.34)]">
+            {activeSlide.headline}
           </h1>
 
-          {/* Supporting Copy */}
-          <p className="mt-2 text-[12.5px] sm:text-[14px] lg:text-[15px] leading-[1.45] text-white/95 font-medium max-w-[245px] sm:max-w-[380px] drop-shadow-[0_1px_4px_rgba(8,43,102,0.5)]">
-            {activeSlide.description}
+          {/* Supporting Line */}
+          <p className="mt-1.5 text-[14px] sm:text-[17px] lg:text-[19px] leading-snug text-white font-heading font-bold drop-shadow-[0_1px_6px_rgba(8,36,95,0.38)]">
+            {activeSlide.subtitle}
           </p>
 
-          {/* Yellow Pill CTA */}
+          {/* Pill CTA */}
           <div className="mt-4">
-            <Link
-              to={activeSlide.ctaTo}
-              className="inline-flex items-center gap-2 bg-[#FFD21A] hover:bg-[#f5c400] text-[#082B66] font-heading font-bold text-[12.5px] sm:text-[14px] px-5 py-2.5 rounded-full shadow-[0_6px_16px_rgba(8,43,102,0.24)] transition-colors"
-            >
-              <span>{activeSlide.ctaLabel}</span>
-              <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-            </Link>
+            {activeSlide.isExternal ? (
+              <a
+                href={activeSlide.ctaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={ctaClasses}
+              >
+                <span>{activeSlide.ctaLabel}</span>
+                <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+              </a>
+            ) : (
+              <Link to={activeSlide.ctaTo} className={ctaClasses}>
+                <span>{activeSlide.ctaLabel}</span>
+                <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+              </Link>
+            )}
           </div>
         </div>
 
-        {/* 3 Carousel Indicators */}
+        {/* Hero Pagination Indicators */}
         <div
           className="absolute bottom-9 sm:bottom-10 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2"
           role="tablist"
@@ -81,12 +97,12 @@ export default function HeroBanner() {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                aria-label={`Show promotion ${idx + 1}: ${slide.headlineTop} ${slide.headlineHighlight}`}
+                aria-label={`Show promotion ${idx + 1}: ${slide.ribbon} ${slide.headline}`}
                 onClick={() => setActiveIndex(idx)}
                 className={`rounded-full transition-all cursor-pointer ${
                   isActive
-                    ? 'w-2.5 h-2.5 bg-[#FFD21A] shadow-sm'
-                    : 'w-2 h-2 bg-white/80 hover:bg-white'
+                    ? 'w-5 h-2 bg-white shadow-sm'
+                    : 'w-2 h-2 bg-white/75 hover:bg-white'
                 }`}
               />
             );

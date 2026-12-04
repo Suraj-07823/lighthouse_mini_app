@@ -2,29 +2,37 @@
 
 :root {
   color-scheme: light;
-  --color-navy: #082B66;
-  --color-blue: #075DE0;
-  --color-blue-bright: #087BEE;
-  --color-sky: #DDF1FF;
-  --color-sky-light: #F3F8FF;
+  --color-navy-900: #08245F;
+  --color-navy-800: #0A3478;
+  --color-navy: #08245F;
+  --color-blue: #075FE5;
+  --color-blue-700: #075FE5;
+  --color-blue-500: #1688F5;
+  --color-blue-bright: #1688F5;
+  --color-sky-300: #8DDCFF;
+  --color-sky-100: #EAF7FF;
+  --color-sky: #EAF7FF;
+  --color-sky-light: #F5F9FF;
+  --color-page-bg: #F5F9FF;
   --color-white: #FFFFFF;
-  --color-yellow: #FFD21A;
-  --color-pink: #F02078;
-  --color-orange: #FF7A16;
-  --color-text: #102B5C;
-  --color-muted: #587092;
+  --color-yellow: #FFD21F;
+  --color-pink: #F31B73;
+  --color-orange: #FF792D;
+  --color-green: #72B83C;
+  --color-text: #08245F;
+  --color-muted: #536987;
   --color-border: #DCE8F6;
 
   --font-heading: "Poppins", "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
 
-  --radius-tile: 18px;
-  --radius-card: 22px;
-  --radius-panel: 28px;
+  --radius-tile: 16px;
+  --radius-card: 20px;
+  --radius-panel: 26px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 8px 22px rgba(8, 43, 102, 0.10);
-  --shadow-panel: 0 12px 28px rgba(8, 43, 102, 0.14);
+  --shadow-card: 0 8px 22px rgba(8, 36, 95, 0.09);
+  --shadow-panel: 0 12px 28px rgba(8, 36, 95, 0.14);
 
   --page-gutter: 24px;
   --content-max: 1200px;
@@ -40,7 +48,7 @@
 
 body {
   margin: 0;
-  background-color: var(--color-sky-light);
+  background-color: var(--color-page-bg);
   color: var(--color-text);
   font-family: var(--font-body);
   overflow-x: hidden;

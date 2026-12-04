@@ -15,13 +15,13 @@ import { MENU_SHORTCUTS } from '../../data/homepageData';
 
 const ICON_MAP = {
   home: { Icon: Home, color: 'text-white' },
-  offers: { Icon: BadgePercent, color: 'text-[#E11D48]' },
-  tickets: { Icon: Ticket, color: 'text-[#0891B2]' },
-  attractions: { Icon: Waves, color: 'text-[#082B66]' },
-  timings: { Icon: Clock, color: 'text-[#E11D48]' },
-  location: { Icon: MapPin, color: 'text-[#F02078]' },
-  gallery: { Icon: Image, color: 'text-[#075DE0]' },
-  contact: { Icon: Phone, color: 'text-[#E11D48]' },
+  offers: { Icon: BadgePercent, color: 'text-[#F31B73]' },
+  tickets: { Icon: Ticket, color: 'text-[#1688F5]' },
+  attractions: { Icon: Waves, color: 'text-[#08245F]' },
+  timings: { Icon: Clock, color: 'text-[#F31B73]' },
+  location: { Icon: MapPin, color: 'text-[#F31B73]' },
+  gallery: { Icon: Image, color: 'text-[#075FE5]' },
+  contact: { Icon: Phone, color: 'text-[#F31B73]' },
 };
 
 export default function MenuShortcuts({
@@ -50,14 +50,14 @@ export default function MenuShortcuts({
       <div className="flex items-center justify-between mb-2.5 sm:mb-3">
         <h2
           id="menu-heading"
-          className="font-heading font-bold text-[19px] sm:text-[22px] text-[#082B66] tracking-tight"
+          className="font-heading font-bold text-[19px] sm:text-[22px] text-[#08245F] tracking-tight"
         >
           Menu
         </h2>
         <button
           type="button"
           onClick={onViewAll}
-          className="inline-flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold text-[#075DE0] hover:underline cursor-pointer"
+          className="inline-flex items-center gap-1 text-[12px] sm:text-[13px] font-semibold text-[#075FE5] hover:underline cursor-pointer"
         >
           <span>View All</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -68,11 +68,11 @@ export default function MenuShortcuts({
       <div className="grid grid-cols-4 lg:grid-cols-8 gap-2.5 sm:gap-3.5">
         {MENU_SHORTCUTS.map((item) => {
           const isHome = item.id === 'home';
-          const { Icon, color } = ICON_MAP[item.id] || { Icon: Home, color: 'text-[#082B66]' };
+          const { Icon, color } = ICON_MAP[item.id] || { Icon: Home, color: 'text-[#08245F]' };
 
           const tileClasses = isHome
-            ? 'bg-[#075DE0] text-white shadow-[0_6px_16px_rgba(7,93,224,0.28)]'
-            : 'bg-gradient-to-b from-[#F5FAFF] to-[#E3F1FF] hover:from-[#EAF4FF] hover:to-[#D6ECFF] border border-white/80 text-[#082B66] shadow-[0_4px_12px_rgba(8,43,102,0.07)]';
+            ? 'bg-gradient-to-b from-[#1688F5] to-[#075FE5] text-white shadow-[0_6px_16px_rgba(7,95,229,0.28)]'
+            : 'bg-gradient-to-b from-white to-[#EAF7FF] hover:from-[#F5FAFF] hover:to-[#DAF0FF] border border-[#DCE8F6]/80 text-[#08245F] shadow-[0_4px_12px_rgba(8,36,95,0.06)]';
 
           const inner = (
             <>
@@ -81,7 +81,7 @@ export default function MenuShortcuts({
               </span>
               <span
                 className={`text-[11px] sm:text-[12px] font-semibold leading-tight text-center ${
-                  isHome ? 'text-white' : 'text-[#082B66]'
+                  isHome ? 'text-white' : 'text-[#08245F]'
                 }`}
               >
                 {item.label}

@@ -28,8 +28,8 @@ export default function BottomNav() {
               key={id}
               to={to}
               aria-current={isActive ? 'page' : undefined}
-              className={`relative flex flex-col items-center justify-center gap-1 transition-colors ${
-                isActive ? 'text-[#075DE0]' : 'text-[#082B66] hover:text-[#075DE0]'
+              className={`relative flex flex-col items-center justify-center gap-1 min-h-[44px] transition-colors ${
+                isActive ? 'text-[#075FE5]' : 'text-[#08245F] hover:text-[#075FE5]'
               }`}
             >
               <Motion.span
@@ -39,7 +39,7 @@ export default function BottomNav() {
               >
                 <Icon
                   className="w-[22px] h-[22px]"
-                  fill={isActive && fillOnActive ? '#075DE0' : 'none'}
+                  fill={isActive && fillOnActive ? '#075FE5' : 'none'}
                   strokeWidth={isActive ? 2 : 1.9}
                 />
               </Motion.span>
@@ -59,7 +59,7 @@ export default function BottomNav() {
                       : { type: 'spring', stiffness: 420, damping: 32 }
                   }
                   aria-hidden="true"
-                  className="absolute bottom-0 w-10 h-[3px] rounded-t-full bg-[#075DE0]"
+                  className="absolute bottom-0 w-10 h-[3px] rounded-t-full bg-[#075FE5]"
                 />
               )}
             </Link>

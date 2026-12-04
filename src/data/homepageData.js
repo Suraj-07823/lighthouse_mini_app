@@ -1,8 +1,9 @@
 /**
  * Verified configuration & informational content for Lighthouse Waterpark & Resort Mini App.
- * All business facts, timings, contact numbers, social profiles, and map coordinates
- * are sourced directly from the main Lighthouse Waterpark project.
- * Booking & payment actions redirect directly to https://lighthousewaterpark.com/.
+ * Business facts, timings, package rates, offer details, contact numbers, social profiles,
+ * and map coordinates are sourced directly from the existing Lighthouse Waterpark codebase
+ * (offersStore.js, FamilyPicnic.jsx, SchoolPicnic.jsx, Footer.jsx, FAQPage.jsx, Chatbot.jsx).
+ * Online booking & payment actions redirect to https://lighthousewaterpark.com/.
  */
 
 export const OFFICIAL_WEBSITE_URL = 'https://lighthousewaterpark.com/';
@@ -37,14 +38,14 @@ export const PARK_INFO = {
   ],
   socials: [
     {
-      id: 'facebook',
-      name: 'Facebook',
-      href: 'https://www.facebook.com/LighthouseWaterpark/',
-    },
-    {
       id: 'instagram',
       name: 'Instagram',
       href: 'https://www.instagram.com/lighthouse_by_olive/?hl=en',
+    },
+    {
+      id: 'facebook',
+      name: 'Facebook',
+      href: 'https://www.facebook.com/LighthouseWaterpark/',
     },
     {
       id: 'youtube',
@@ -61,37 +62,37 @@ export const PARK_INFO = {
 
 export const HERO_SLIDES = [
   {
-    id: 'midweek-magic',
-    eyebrow: 'A MONSOON EXTRAVAGANZA',
-    headlineTop: 'Midweek Magic,',
-    headlineHighlight: '10% Off!',
-    description: 'Enjoy a refreshing midweek getaway with 10% off on all bookings.',
-    ctaLabel: 'Explore Deals',
-    ctaTo: '/offers',
+    id: 'midweek-special',
+    ribbon: 'Midweek Special',
+    headline: '10% OFF',
+    subtitle: 'on all Bookings',
+    ctaLabel: 'Book Now',
+    ctaHref: OFFICIAL_WEBSITE_URL,
+    isExternal: true,
     image: '/assets/Gallery/optimized/DJI_20260211151326_0150_D.webp',
-    imageAlt: 'Visitors sliding down yellow and blue water slides at Lighthouse Waterpark & Resort',
-    imagePosition: 'center 42%',
+    imageAlt: 'Guests riding down yellow and blue water slides at Lighthouse Waterpark & Resort',
+    imagePosition: '68% 40%',
   },
   {
     id: 'splash-happiness',
-    eyebrow: "NAGPUR'S FAVOURITE WATERPARK",
-    headlineTop: 'Splash Into',
-    headlineHighlight: 'Happiness',
-    description: 'Fun for everyone, all day long at NH 44, Mansar, Nagpur.',
-    ctaLabel: 'Explore Waterpark',
-    ctaTo: '/aqua-park',
+    ribbon: "Nagpur's Favourite",
+    headline: '40+ RIDES',
+    subtitle: 'Waterpark, Wave Pool & Bird Park',
+    ctaLabel: 'Explore Tickets',
+    ctaTo: '/tickets',
+    isExternal: false,
     image: '/assets/Gallery/optimized/DJI_20260211150233_0117_D.webp',
     imageAlt: 'Colorful multi-lane water slides and pool at Lighthouse Waterpark',
-    imagePosition: 'center 35%',
+    imagePosition: '70% 35%',
   },
   {
     id: 'waterfall-escape',
-    eyebrow: '40+ RIDES & ATTRACTIONS',
-    headlineTop: 'Make Memories,',
-    headlineHighlight: 'Splash Together!',
-    description: 'Water slides, wave pool, kids splash zone, and Suvi Bird Park.',
-    ctaLabel: 'View Gallery',
-    ctaTo: '/gallery',
+    ribbon: 'Family & Groups',
+    headline: 'SPLASH DAY',
+    subtitle: 'NH 44, Mansar, Nagpur',
+    ctaLabel: 'Explore Offers',
+    ctaTo: '/offers',
+    isExternal: false,
     image: '/assets/Common/images/waterPark.webp',
     imageAlt: 'Guests enjoying the main waterfall pool at Lighthouse Waterpark',
     imagePosition: 'center center',
@@ -144,7 +145,7 @@ export const EXPERIENCES_DATA = [
     id: 'family-fun',
     title: 'Family Fun',
     to: '/family-picnic',
-    bgTint: 'from-[#DCEFFF] to-[#EDF7FF]',
+    bgTint: 'from-[#EAF7FF] to-[#F5FAFF]',
   },
   {
     id: 'group-bookings',
@@ -164,95 +165,131 @@ export const OFFERS_FILTER_TABS = [
   { id: 'all', label: 'All Offers' },
   { id: 'family', label: 'Family' },
   { id: 'couple', label: 'Couple' },
-  { id: 'group', label: 'Group' },
+  { id: 'school-picnic', label: 'School Picnic' },
 ];
 
+/**
+ * Confirmed active offers & packages from offersStore.js, FamilyPicnic.jsx, and SchoolPicnic.jsx.
+ * Only verified rates, discounts, and eligibility details present in the codebase are listed.
+ */
 export const GENERAL_OFFERS_DATA = [
   {
-    id: 'midweek-magic',
+    id: 'offer-splashology',
     badge: 'Best Deal',
-    badgeClass: 'bg-[#FFE4EF] text-[#F02078]',
-    category: 'family',
-    title: 'Midweek Magic',
-    highlight: '10% Off',
-    subtitle: 'Mon – Thu | Waterpark Bookings',
+    badgeClass: 'bg-[#FFE4EF] text-[#F31B73]',
+    categories: ['family'],
+    title: 'Splashology Buy 1 Get 1',
+    highlight: 'Buy 1 Get 1 Free · ₹900',
+    validity: 'For all visitors · Online terms apply',
     image: '/assets/Gallery/optimized/DJI_20260211151326_0150_D.webp',
-    alt: 'Guests enjoying water slides at Lighthouse Waterpark',
+    alt: 'Guests sliding down bright water slides at Lighthouse Waterpark',
     href: OFFICIAL_WEBSITE_URL,
   },
   {
-    id: 'family-fun-combo',
+    id: 'offer-family-combo',
     badge: 'Family Pack',
-    badgeClass: 'bg-[#FFF0DB] text-[#E66300]',
-    category: 'family',
+    badgeClass: 'bg-[#FFF0DB] text-[#FF792D]',
+    categories: ['family'],
     title: 'Family Fun Combo',
-    highlight: 'Park + Meals & Bird Park',
-    subtitle: 'Waterpark, Wave Pool & Buffet Options',
+    highlight: 'Park + Buffet Lunch · ₹1,250',
+    validity: 'Child ₹800 · Bird feeding & resort pool',
     image: '/assets/Common/images/waterPark.webp',
-    alt: 'Families splashing in Lighthouse Waterpark pool',
+    alt: 'Families splashing in the main waterfall pool at Lighthouse Waterpark',
     href: `${OFFICIAL_WEBSITE_URL}family-picnic`,
   },
   {
-    id: 'couple-special',
+    id: 'offer-monday-couple',
     badge: 'Couple Offer',
-    badgeClass: 'bg-[#FFE4EF] text-[#F02078]',
-    category: 'couple',
+    badgeClass: 'bg-[#FFE4EF] text-[#F31B73]',
+    categories: ['couple'],
     title: 'Monday Couple Offer',
-    highlight: 'Buy 1 Get 1 Free',
-    subtitle: 'Valid on Mondays · Check live terms online',
+    highlight: '50% Off (BOGO) · ₹600',
+    validity: 'Valid every Monday · Was ₹1,200',
     image: '/assets/Resort/images/Resort.webp',
     alt: 'Poolside resort getaway at Lighthouse Waterpark & Resort',
     href: OFFICIAL_WEBSITE_URL,
   },
   {
-    id: 'school-picnic',
-    badge: 'Group Package',
-    badgeClass: 'bg-[#FFF0DB] text-[#E66300]',
-    category: 'group',
-    title: 'School & Group Picnics',
-    highlight: 'Special Group Rates',
-    subtitle: 'Guided Bird Park, rides & hygienic meals',
+    id: 'offer-school-picnic',
+    badge: 'School Picnic',
+    badgeClass: 'bg-[#ECF7E4] text-[#4E8C21]',
+    categories: ['school-picnic'],
+    title: 'School & Group Picnic',
+    highlight: '₹450 – ₹650 / student',
+    validity: 'Min. 30 students · 1 teacher free / 15',
     image: '/assets/Gallery/optimized/P1106739.webp',
-    alt: 'Kids splash zone and group play area at Lighthouse Waterpark',
+    alt: 'Kids splash zone with tipping buckets at Lighthouse Waterpark',
     href: `${OFFICIAL_WEBSITE_URL}school-picnic`,
+  },
+  {
+    id: 'offer-friends-day',
+    badge: 'Group Combo',
+    badgeClass: 'bg-[#EAF7FF] text-[#075FE5]',
+    categories: ['family'],
+    title: 'Friends Day Offer',
+    highlight: 'Entry + Lunch & Snacks · ₹800',
+    validity: 'Per person · Waterpark & meals',
+    image: '/assets/Gallery/optimized/DJI_20260211150233_0117_D.webp',
+    alt: 'Multi-lane water slides and pool at Lighthouse Waterpark',
+    href: OFFICIAL_WEBSITE_URL,
+  },
+  {
+    id: 'offer-student-special',
+    badge: '25% Off',
+    badgeClass: 'bg-[#EAF7FF] text-[#075FE5]',
+    categories: ['school-picnic', 'family'],
+    title: 'Student Special',
+    highlight: '25% Off · ₹750 (was ₹1,000)',
+    validity: 'College ID required at counter',
+    image: '/assets/Gallery/optimized/DJI_20260211151438_0152_D.webp',
+    alt: 'Colorful waterplay structures at Lighthouse Waterpark',
+    href: OFFICIAL_WEBSITE_URL,
   },
 ];
 
+/**
+ * Confirmed packages & pricing tiers from FamilyPicnic.jsx and Chatbot.jsx:
+ * - Only Park Entry from ₹600 / Standard Day Outing ₹900 weekday (₹1,000 weekend, ₹600 child 2-5 yrs)
+ * - Premium Family Combo ₹1,250 per person (₹800 child 2-5 yrs)
+ * - Picnic Room Package ₹3,999 per couple / day
+ */
 export const TICKET_PACKAGES_DATA = [
   {
-    id: 'waterpark-entry',
-    title: 'Waterpark Entry',
-    description: 'Access to 20+ water slides, Wave Pool, Kids Splash Zone & Rain Dance.',
-    meta: '10:00 AM – 4:00 PM',
+    id: 'general-entry',
+    title: 'General Entry',
+    subtitle: 'Standard Day Outing',
+    description: 'Waterpark slides, Wave Pool, Suvi Bird Park & Shows',
+    priceDisplay: '₹900',
+    priceUnit: '/ adult',
+    confirmedDetail: 'Only Park ₹600 · Weekend ₹1,000 · Child ₹600',
     image: '/assets/Gallery/optimized/DJI_20260211150233_0117_D.webp',
     alt: 'Waterpark Entry slides at Lighthouse Waterpark',
     href: OFFICIAL_WEBSITE_URL,
   },
   {
-    id: 'combo-day-pass',
-    title: 'All-Park & Dining Pass',
-    description: 'Waterpark + Amusement Park + Suvi Bird Park & optional buffet lunch.',
-    meta: 'Full-Day Access',
+    id: 'premium-pass',
+    title: 'Premium Pass',
+    subtitle: 'Premium Family Combo',
+    description: 'All rides + Unlimited Buffet Lunch & Resort Pool',
+    priceDisplay: '₹1,250',
+    priceUnit: '/ person',
+    confirmedDetail: 'Includes Buffet Lunch, Bird Feeding & Resort Pool · Child ₹800',
     image: '/assets/Common/images/waterPark.webp',
     alt: 'Lighthouse Waterpark and waterfall pool',
-    href: OFFICIAL_WEBSITE_URL,
+    href: `${OFFICIAL_WEBSITE_URL}family-picnic`,
   },
   {
-    id: 'resort-group-package',
-    title: 'Resort & Group Packages',
-    description: 'Day outing rooms, school picnics, family gatherings & corporate events.',
-    meta: 'Custom Outings',
+    id: 'vip-experience',
+    title: 'VIP Experience',
+    subtitle: 'Picnic Room Package',
+    description: 'AC Deluxe Room (10 AM–6 PM) + 2 Adult Passes & Meals',
+    priceDisplay: '₹3,999',
+    priceUnit: '/ couple',
+    confirmedDetail: 'Private AC room + Breakfast, Lunch & Evening Tea',
     image: '/assets/Resort/images/Resort.webp',
-    alt: 'Lighthouse Resort pool and rooms',
-    href: OFFICIAL_WEBSITE_URL,
+    alt: 'Lighthouse Resort pool and AC deluxe cottages',
+    href: `${OFFICIAL_WEBSITE_URL}family-picnic`,
   },
-];
-
-export const WHY_BOOK_ONLINE = [
-  { id: 'instant', label: 'Instant Booking' },
-  { id: 'deals', label: 'Official Deals' },
-  { id: 'mobile', label: 'Mobile Entry' },
-  { id: 'secure', label: 'Official Portal' },
 ];
 
 export const DRAWER_LINKS = [

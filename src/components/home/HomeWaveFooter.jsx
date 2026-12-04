@@ -8,7 +8,7 @@ export default function HomeWaveFooter() {
   return (
     <footer className="mt-7 sm:mt-10 relative overflow-hidden">
       {/* Subtle aqua-blue wave transition */}
-      <div className="w-full overflow-hidden leading-none text-[#082B66]" aria-hidden="true">
+      <div className="w-full overflow-hidden leading-none text-[#08245F]" aria-hidden="true">
         <svg
           viewBox="0 0 1440 54"
           preserveAspectRatio="none"
@@ -17,18 +17,18 @@ export default function HomeWaveFooter() {
         >
           <path
             d="M0 24C240 52 480 4 720 26C960 48 1200 10 1440 28V54H0V24Z"
-            fill="#087BEE"
+            fill="#1688F5"
             fillOpacity="0.22"
           />
           <path
             d="M0 32C280 54 560 10 840 28C1120 46 1280 18 1440 30V54H0V32Z"
-            fill="#082B66"
+            fill="#08245F"
           />
         </svg>
       </div>
 
       {/* Navy Wave Brand Sign-off (pb-24 keeps content clear of fixed bottom nav on mobile/tablet) */}
-      <div className="-mt-px bg-[#082B66] text-white px-4 sm:px-6 pt-4 pb-24 lg:pb-8">
+      <div className="-mt-px bg-[#08245F] text-white px-4 sm:px-6 pt-4 pb-24 lg:pb-8">
         <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <img
@@ -43,22 +43,22 @@ export default function HomeWaveFooter() {
               </p>
               <span
                 aria-hidden="true"
-                className="block h-[2.5px] w-28 bg-[#FFD21A] rounded-full mt-1"
+                className="block h-[2.5px] w-28 bg-[#FFD21F] rounded-full mt-1"
               />
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11.5px] text-white/80">
-            <Link to="/rules" className="hover:text-[#FFD21A] transition-colors">
+            <Link to="/rules" className="hover:text-[#FFD21F] transition-colors">
               Rules
             </Link>
-            <Link to="/faq" className="hover:text-[#FFD21A] transition-colors">
+            <Link to="/faq" className="hover:text-[#FFD21F] transition-colors">
               FAQ
             </Link>
-            <Link to="/cancellation-policy" className="hover:text-[#FFD21A] transition-colors">
+            <Link to="/cancellation-policy" className="hover:text-[#FFD21F] transition-colors">
               Cancellation Policy
             </Link>
-            <Link to="/contact" className="hover:text-[#FFD21A] transition-colors">
+            <Link to="/contact" className="hover:text-[#FFD21F] transition-colors">
               Contact
             </Link>
           </div>

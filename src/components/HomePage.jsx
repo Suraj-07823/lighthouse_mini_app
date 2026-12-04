@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useMiniAppShell } from './home/MiniAppShell';
 import HeroBanner from './home/HeroBanner';
 import BookingPanel from './home/BookingPanel';
@@ -8,11 +8,16 @@ import ExperiencesStrip from './home/ExperiencesStrip';
 import SocialAndLocationCards from './home/SocialAndLocationCards';
 
 export default function HomePage() {
-  const { openDrawer, openTimings } = useMiniAppShell();
-
-  const [visitDate, setVisitDate] = useState('');
-  const [adults, setAdults] = useState(2);
-  const [childrenCount, setChildrenCount] = useState(0);
+  const {
+    openDrawer,
+    openTimings,
+    visitDate,
+    setVisitDate,
+    adults,
+    setAdults,
+    childrenCount,
+    setChildrenCount,
+  } = useMiniAppShell();
 
   const scrollToSection = (sectionId) => {
     const el = document.getElementById(sectionId);
@@ -23,10 +28,10 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 2. Hero Promotional Banner */}
+      {/* 1. Light Sky/Aqua Promotional Hero */}
       <HeroBanner />
 
-      {/* 3. Visit Date & Guests Booking Panel */}
+      {/* 2. Visit Date & Guests Booking Panel */}
       <BookingPanel
         visitDate={visitDate}
         onVisitDateChange={setVisitDate}
@@ -36,20 +41,20 @@ export default function HomePage() {
         onChildrenChange={setChildrenCount}
       />
 
-      {/* 4. Menu Shortcut Grid (8 items) */}
+      {/* 3. Menu Shortcut Grid (8 items) */}
       <MenuShortcuts
         onViewAll={openDrawer}
         onTimingsClick={openTimings}
         onScrollToSection={scrollToSection}
       />
 
-      {/* 5. Our Attractions + Book Online Pay Less strip */}
+      {/* 4. Our Attractions + Navy Book Online. Pay Less! Banner */}
       <AttractionsSection />
 
-      {/* 6. Experiences Promotional Strip */}
+      {/* 5. Experiences Promotional Strip */}
       <ExperiencesStrip />
 
-      {/* 7 & 8. Follow Us & Our Location Cards */}
+      {/* 6. Follow Us & Our Location Cards */}
       <SocialAndLocationCards />
     </>
   );
