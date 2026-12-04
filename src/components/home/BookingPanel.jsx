@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Calendar, Users, ChevronDown, Ticket, ArrowRight, Minus, Plus, ExternalLink } from 'lucide-react';
-import { OFFICIAL_WEBSITE_URL } from '../../data/homepageData';
+import { buildWebsiteEnquiryUrl } from '../../data/homepageData';
+import { useMiniAppShell } from './MiniAppShell';
 
 function getTodayISO() {
   const now = new Date();
@@ -40,9 +41,9 @@ export default function BookingPanel({
   onAdultsChange,
   onChildrenChange,
 }) {
+  const { openEnquiryModal, lastRedirectUrl } = useMiniAppShell();
   const [guestMenuOpen, setGuestMenuOpen] = useState(false);
   const [validationError, setValidationError] = useState('');
-  const [redirectNotice, setRedirectNotice] = useState(false);
   const dateInputRef = useRef(null);
   const guestBoxRef = useRef(null);
 
@@ -105,9 +106,12 @@ export default function BookingPanel({
     }
     setValidationError('');
     setGuestMenuOpen(false);
-    setRedirectNotice(true);
-    window.open(OFFICIAL_WEBSITE_URL, '_blank', 'noopener,noreferrer');
+    openEnquiryModal('');
   };
+
+  const fallbackHref =
+    lastRedirectUrl ||
+    buildWebsiteEnquiryUrl({ visitDate, adults, childrenCount });
 
   return (
     <section
@@ -116,28 +120,28 @@ export default function BookingPanel({
     >
       <div className="bg-white rounded-[24px] p-3 sm:p-4 lg:p-5 shadow-[0_12px_28px_rgba(8,36,95,0.14)] border border-[#DCE8F6]/80 max-w-[920px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_250px] gap-2.5 sm:gap-3 lg:gap-4 items-center">
-          {/* Upper row: Visit Date + Guests */}
-          <div className="grid grid-cols-2 divide-x divide-[#DCE8F6] items-center">
+          {/* Upper row: Visit Date + Guests (wider Guest col prevents truncation on 390px) */}
+          <div className="grid grid-cols-[0.86fr_1.14fr] sm:grid-cols-2 divide-x divide-[#DCE8F6] items-center">
             {/* Visit Date Selector */}
-            <div className="relative pr-2.5 sm:pr-4">
+            <div className="relative pr-2 sm:pr-4">
               <button
                 type="button"
                 onClick={handleOpenDatePicker}
                 aria-label="Select visit date"
-                className="w-full flex items-center justify-between gap-2 py-1.5 text-left rounded-xl hover:bg-[#F5F9FF] px-1.5 transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between gap-1.5 sm:gap-2 py-1.5 text-left rounded-xl hover:bg-[#F5F9FF] px-1 sm:px-1.5 transition-colors cursor-pointer"
               >
-                <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                  <Calendar className="w-[18px] h-[18px] sm:w-5 sm:h-5 text-[#08245F] shrink-0" strokeWidth={2.1} />
+                <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
+                  <Calendar className="w-[17px] h-[17px] sm:w-5 sm:h-5 text-[#08245F] shrink-0" strokeWidth={2.1} />
                   <div className="min-w-0">
                     <span className="block text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.06em] text-[#F31B73] leading-tight">
                       VISIT DATE
                     </span>
-                    <span className="block text-[13px] sm:text-[15px] font-bold text-[#08245F] truncate mt-0.5">
+                    <span className="block text-[12px] sm:text-[15px] font-bold text-[#08245F] whitespace-nowrap mt-0.5">
                       {formatDisplayDate(visitDate)}
                     </span>
                   </div>
                 </div>
-                <ChevronDown className="w-4 h-4 text-[#536987] shrink-0" />
+                <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#536987] shrink-0" />
               </button>
 
               <input
@@ -148,7 +152,6 @@ export default function BookingPanel({
                 value={visitDate}
                 onChange={(e) => {
                   setValidationError('');
-                  setRedirectNotice(false);
                   onVisitDateChange(e.target.value);
                 }}
                 className="sr-only"
@@ -157,27 +160,27 @@ export default function BookingPanel({
             </div>
 
             {/* Guests Selector */}
-            <div ref={guestBoxRef} className="relative pl-2.5 sm:pl-4">
+            <div ref={guestBoxRef} className="relative pl-2 sm:pl-4">
               <button
                 type="button"
                 onClick={() => setGuestMenuOpen((prev) => !prev)}
                 aria-expanded={guestMenuOpen}
                 aria-label="Select number of guests"
-                className="w-full flex items-center justify-between gap-2 py-1.5 text-left rounded-xl hover:bg-[#F5F9FF] px-1.5 transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between gap-1.5 sm:gap-2 py-1.5 text-left rounded-xl hover:bg-[#F5F9FF] px-1 sm:px-1.5 transition-colors cursor-pointer"
               >
-                <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                  <Users className="w-[18px] h-[18px] sm:w-5 sm:h-5 text-[#08245F] shrink-0" strokeWidth={2.1} />
+                <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
+                  <Users className="w-[17px] h-[17px] sm:w-5 sm:h-5 text-[#08245F] shrink-0" strokeWidth={2.1} />
                   <div className="min-w-0">
                     <span className="block text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.06em] text-[#F31B73] leading-tight">
                       GUESTS
                     </span>
-                    <span className="block text-[13px] sm:text-[15px] font-bold text-[#08245F] truncate mt-0.5">
+                    <span className="block text-[12px] sm:text-[15px] font-bold text-[#08245F] truncate mt-0.5">
                       {formatGuestSummary(adults, childrenCount)}
                     </span>
                   </div>
                 </div>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#536987] shrink-0 transition-transform ${
+                  className={`w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#536987] shrink-0 transition-transform ${
                     guestMenuOpen ? 'rotate-180' : ''
                   }`}
                 />
@@ -281,11 +284,11 @@ export default function BookingPanel({
           </p>
         )}
 
-        {redirectNotice && (
+        {lastRedirectUrl && (
           <p role="status" className="mt-2 text-xs text-[#08245F] text-center flex items-center justify-center gap-1.5 flex-wrap">
-            <span>Continuing to official website:</span>
+            <span>Pre-filled form opened:</span>
             <a
-              href={OFFICIAL_WEBSITE_URL}
+              href={fallbackHref}
               target="_blank"
               rel="noopener noreferrer"
               className="font-bold text-[#075FE5] hover:underline inline-flex items-center gap-1"

@@ -2,13 +2,15 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { HERO_SLIDES } from '../../data/homepageData';
+import { useMiniAppShell } from './MiniAppShell';
 
 export default function HeroBanner() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const { openEnquiryModal } = useMiniAppShell();
   const activeSlide = HERO_SLIDES[activeIndex] || HERO_SLIDES[0];
 
   const ctaClasses =
-    'inline-flex items-center gap-2 bg-white hover:bg-[#EAF7FF] text-[#08245F] font-heading font-bold text-[13px] sm:text-[14px] px-5 py-2.5 min-h-[44px] rounded-full shadow-[0_6px_18px_rgba(8,36,95,0.22)] transition-colors';
+    'inline-flex items-center gap-2 bg-white hover:bg-[#EAF7FF] text-[#08245F] font-heading font-bold text-[13px] sm:text-[14px] px-5 py-2.5 min-h-[44px] rounded-full shadow-[0_6px_18px_rgba(8,36,95,0.22)] transition-colors cursor-pointer';
 
   return (
     <section
@@ -67,15 +69,14 @@ export default function HeroBanner() {
           {/* Pill CTA */}
           <div className="mt-4">
             {activeSlide.isExternal ? (
-              <a
-                href={activeSlide.ctaHref}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() => openEnquiryModal(`${activeSlide.ribbon} (${activeSlide.headline})`)}
                 className={ctaClasses}
               >
                 <span>{activeSlide.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-              </a>
+              </button>
             ) : (
               <Link to={activeSlide.ctaTo} className={ctaClasses}>
                 <span>{activeSlide.ctaLabel}</span>

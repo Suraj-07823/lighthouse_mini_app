@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { ArrowRight, CalendarCheck, Gift } from 'lucide-react';
 import PageHero from './home/PageHero';
 import SectionHeading from './home/SectionHeading';
+import { useMiniAppShell } from './home/MiniAppShell';
 import {
   OFFERS_FILTER_TABS,
   GENERAL_OFFERS_DATA,
-  OFFICIAL_WEBSITE_URL,
 } from '../data/homepageData';
 
 function OffersDiscountTag() {
@@ -33,6 +33,7 @@ function OffersDiscountTag() {
 
 export default function OffersPage() {
   const [activeCategory, setActiveCategory] = useState('all');
+  const { openEnquiryModal } = useMiniAppShell();
 
   const filteredOffers =
     activeCategory === 'all'
@@ -158,39 +159,36 @@ export default function OffersPage() {
 
                   {/* Narrow fallback CTA below content on < 365px screens */}
                   <div className="mt-2 min-[365px]:hidden">
-                    <a
-                      href={offer.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#EAF7FF] hover:bg-[#075FE5] text-[#075FE5] hover:text-white font-heading font-bold text-[11px] transition-colors"
+                    <button
+                      type="button"
+                      onClick={() => openEnquiryModal(`${offer.title} (${offer.highlight})`)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#EAF7FF] hover:bg-[#075FE5] text-[#075FE5] hover:text-white font-heading font-bold text-[11px] transition-colors cursor-pointer"
                     >
                       <span>Book Now</span>
                       <ArrowRight className="w-3 h-3" />
-                    </a>
+                    </button>
                   </div>
                 </div>
 
                 {/* Right Compact Pill CTA */}
-                <a
-                  href={offer.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hidden min-[365px]:inline-flex items-center gap-1 px-2.5 py-2 sm:px-3.5 min-h-[38px] rounded-full bg-[#EAF7FF] hover:bg-[#075FE5] text-[#075FE5] hover:text-white font-heading font-bold text-[11px] sm:text-[12.5px] transition-colors shrink-0 whitespace-nowrap"
+                <button
+                  type="button"
+                  onClick={() => openEnquiryModal(`${offer.title} (${offer.highlight})`)}
+                  className="hidden min-[365px]:inline-flex items-center gap-1 px-2.5 py-2 sm:px-3.5 min-h-[38px] rounded-full bg-[#EAF7FF] hover:bg-[#075FE5] text-[#075FE5] hover:text-white font-heading font-bold text-[11px] sm:text-[12.5px] transition-colors shrink-0 whitespace-nowrap cursor-pointer"
                 >
                   <span>Book Now</span>
                   <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                </a>
+                </button>
               </article>
             ))}
           </div>
         )}
 
         {/* Bottom Navy Promo Banner: More Fun, More Savings! */}
-        <a
-          href={OFFICIAL_WEBSITE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 rounded-[20px] sm:rounded-[22px] px-4 py-3.5 sm:px-7 sm:py-4 flex items-center justify-between gap-3 shadow-[0_10px_24px_rgba(8,36,95,0.22)] hover:brightness-105 transition"
+        <button
+          type="button"
+          onClick={() => openEnquiryModal('More Fun, More Savings!')}
+          className="w-full text-left mt-5 rounded-[20px] sm:rounded-[22px] px-4 py-3.5 sm:px-7 sm:py-4 flex items-center justify-between gap-3 shadow-[0_10px_24px_rgba(8,36,95,0.22)] hover:brightness-105 transition cursor-pointer"
           style={{
             background: 'linear-gradient(125deg, #064A91 0%, #07346F 60%, #08245F 100%)',
           }}
@@ -215,7 +213,7 @@ export default function OffersPage() {
           >
             <ArrowRight className="w-5 h-5 stroke-[2.4]" />
           </span>
-        </a>
+        </button>
       </section>
     </>
   );

@@ -5,6 +5,7 @@ import BrandHeader from './BrandHeader';
 import HomeWaveFooter from './HomeWaveFooter';
 import BottomNav from './BottomNav';
 import { TimingsModal } from './InfoModals';
+import BookingRedirectModal from './BookingRedirectModal';
 
 const TAB_ORDER = {
   '/': 0,
@@ -25,6 +26,7 @@ function getTomorrowISO() {
 const MiniAppShellContext = createContext({
   openDrawer: () => {},
   openTimings: () => {},
+  openEnquiryModal: () => {},
   visitDate: '',
   setVisitDate: () => {},
   adults: 2,
@@ -33,6 +35,7 @@ const MiniAppShellContext = createContext({
   setChildrenCount: () => {},
   selectedPackageId: '',
   setSelectedPackageId: () => {},
+  lastRedirectUrl: '',
 });
 
 // eslint-disable-next-line react-refresh/only-export-components
@@ -73,6 +76,17 @@ export default function MiniAppShell({ children }) {
   const [adults, setAdults] = useState(2);
   const [childrenCount, setChildrenCount] = useState(0);
   const [selectedPackageId, setSelectedPackageId] = useState('');
+  const [contactInfo, setContactInfo] = useState({
+    fullName: '',
+    phone: '',
+    email: '',
+    notes: '',
+  });
+  const [enquiryModal, setEnquiryModal] = useState({
+    isOpen: false,
+    packageLabel: '',
+  });
+  const [lastRedirectUrl, setLastRedirectUrl] = useState('');
 
   const [navState, setNavState] = useState({
     path: location.pathname,
@@ -95,6 +109,8 @@ export default function MiniAppShell({ children }) {
   const contextValue = {
     openDrawer: () => setDrawerOpen(true),
     openTimings: () => setTimingsOpen(true),
+    openEnquiryModal: (packageLabel = '') =>
+      setEnquiryModal({ isOpen: true, packageLabel }),
     visitDate,
     setVisitDate,
     adults,
@@ -103,6 +119,7 @@ export default function MiniAppShell({ children }) {
     setChildrenCount,
     selectedPackageId,
     setSelectedPackageId,
+    lastRedirectUrl,
   };
 
   const transitionCustom = {
@@ -145,6 +162,18 @@ export default function MiniAppShell({ children }) {
         <BottomNav />
 
         <TimingsModal isOpen={timingsOpen} onClose={() => setTimingsOpen(false)} />
+
+        <BookingRedirectModal
+          isOpen={enquiryModal.isOpen}
+          onClose={() => setEnquiryModal({ isOpen: false, packageLabel: '' })}
+          visitDate={visitDate}
+          adults={adults}
+          childrenCount={childrenCount}
+          packageLabel={enquiryModal.packageLabel}
+          contactInfo={contactInfo}
+          onContactChange={setContactInfo}
+          onRedirectTriggered={(url) => setLastRedirectUrl(url)}
+        />
       </div>
     </MiniAppShellContext.Provider>
   );

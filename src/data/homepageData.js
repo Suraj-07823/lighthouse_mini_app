@@ -8,6 +8,37 @@
 
 export const OFFICIAL_WEBSITE_URL = 'https://lighthousewaterpark.com/';
 
+/**
+ * Builds an official lighthousewaterpark.com URL that auto-opens and pre-fills
+ * the "Plan Your Journey" enquiry modal with visitor selections from the mini app.
+ */
+export function buildWebsiteEnquiryUrl({
+  visitDate = '',
+  adults = 2,
+  childrenCount = 0,
+  fullName = '',
+  phone = '',
+  email = '',
+  notes = '',
+  packageLabel = '',
+} = {}) {
+  const url = new URL(OFFICIAL_WEBSITE_URL);
+  url.searchParams.set('reserve', '1');
+  if (visitDate) url.searchParams.set('visitDate', visitDate);
+  url.searchParams.set('adults', String(Math.max(1, Number(adults) || 2)));
+  url.searchParams.set('children', String(Math.max(0, Number(childrenCount) || 0)));
+  if (fullName.trim()) url.searchParams.set('fullName', fullName.trim());
+  if (phone.trim()) url.searchParams.set('phone', phone.trim());
+  if (email.trim()) url.searchParams.set('email', email.trim());
+
+  const combinedNotes = [packageLabel ? `Interested in: ${packageLabel}` : '', notes.trim()]
+    .filter(Boolean)
+    .join(' — ');
+  if (combinedNotes) url.searchParams.set('notes', combinedNotes);
+
+  return url.toString();
+}
+
 export const PARK_INFO = {
   brandName: 'Lighthouse',
   descriptor: 'WATERPARK & RESORT',

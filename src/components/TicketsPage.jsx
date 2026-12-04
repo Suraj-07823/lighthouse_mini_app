@@ -33,6 +33,7 @@ export default function TicketsPage() {
   const {
     selectedPackageId,
     setSelectedPackageId,
+    openEnquiryModal,
     visitDate,
     adults,
     childrenCount,
@@ -188,16 +189,17 @@ export default function TicketsPage() {
                 <Phone className="w-3.5 h-3.5 text-[#075FE5]" />
                 <span>Call Desk</span>
               </a>
-              <a
-                href={selectedPkg.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 min-h-[44px] rounded-full text-white font-heading font-bold text-xs sm:text-[13px] shadow-[0_8px_18px_rgba(243,27,115,0.26)] hover:brightness-105 transition"
+              <button
+                type="button"
+                onClick={() =>
+                  openEnquiryModal(`${selectedPkg.title} (${selectedPkg.subtitle} — ${selectedPkg.priceDisplay})`)
+                }
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 min-h-[44px] rounded-full text-white font-heading font-bold text-xs sm:text-[13px] shadow-[0_8px_18px_rgba(243,27,115,0.26)] hover:brightness-105 transition cursor-pointer"
                 style={{ background: 'linear-gradient(90deg, #F31B73 0%, #FF792D 100%)' }}
               >
                 <span>Continue on Website</span>
                 <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+              </button>
             </div>
           </div>
         )}
