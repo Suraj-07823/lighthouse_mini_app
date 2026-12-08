@@ -98,41 +98,17 @@ export const PARK_INFO = {
   ],
 };
 
-export const HERO_SLIDES = [
-  {
-    id: 'experience-the-fun',
-    titleLine1: 'Experience',
-    titleAccent: 'the Fun!',
-    subtitle: 'Water Slides • Rides • Resort',
-    ctaLabel: 'Book Now',
-    ctaTo: '/book',
-    image: '/assets/Gallery/optimized/DJI_20260211150233_0117_D.webp',
-    imageAlt: 'Colorful multi-lane water slide complex and pool at Lighthouse Waterpark & Resort',
-    imagePosition: '76% 42%',
-  },
-  {
-    id: 'wave-and-thrills',
-    titleLine1: 'Dive Into',
-    titleAccent: 'Thrills!',
-    subtitle: '15+ Water Slides • Wave Pool • Shows',
-    ctaLabel: 'Book Now',
-    ctaTo: '/book',
-    image: '/assets/Gallery/optimized/DJI_20260211151326_0150_D.webp',
-    imageAlt: 'Visitors zooming down the yellow and blue water slides at Lighthouse Waterpark',
-    imagePosition: '72% 45%',
-  },
-  {
-    id: 'family-getaway',
-    titleLine1: 'All-Day',
-    titleAccent: 'Family Escape',
-    subtitle: 'Mansar, Near Nagpur • Open 10 AM – 6 PM',
-    ctaLabel: 'Explore Attractions',
-    ctaTo: '/top-attractions',
-    image: '/assets/Common/images/waterPark.webp',
-    imageAlt: 'Lighthouse Waterpark rock waterfall pool with swimmers surrounded by greenery',
-    imagePosition: '62% 38%',
-  },
-];
+export const HERO_BANNER = {
+  id: 'experience-the-fun',
+  titleLine1: 'Experience',
+  titleAccent: 'the Fun!',
+  subtitle: 'Water Slides • Rides • Resort',
+  ctaLabel: 'Book Now',
+  ctaTo: '/book',
+  image: '/assets/Home/images/hero-splash.jpg',
+  imageAlt: 'Smiling boy with raised arms inside a yellow float with colorful water slides behind at Lighthouse Waterpark & Resort',
+  imagePosition: '74% 52%',
+};
 
 export const EXPLORE_TILES = [
   {
