@@ -1,10 +1,9 @@
 import React from 'react';
-import AquaWaveAccent from './AquaWaveAccent';
 
 export default function SectionHeading({
   id,
   title,
-  showWave = true,
+  showAccent = true,
   rightSlot = null,
   className = 'mb-3',
 }) {
@@ -13,11 +12,16 @@ export default function SectionHeading({
       <div>
         <h2
           id={id}
-          className="font-heading font-bold text-[19px] sm:text-[22px] text-[#08245F] leading-tight tracking-tight"
+          className="font-heading font-extrabold text-[19px] sm:text-[22px] text-[#063B70] leading-tight tracking-tight"
         >
           {title}
         </h2>
-        {showWave && <AquaWaveAccent />}
+        {showAccent && (
+          <span
+            aria-hidden="true"
+            className="block mt-1 h-[3px] w-14 rounded-full bg-[#FFD600]"
+          />
+        )}
       </div>
       {rightSlot}
     </div>

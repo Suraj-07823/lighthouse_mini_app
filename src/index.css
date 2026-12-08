@@ -2,26 +2,24 @@
 
 :root {
   color-scheme: light;
-  --color-navy-900: #08245F;
-  --color-navy-800: #0A3478;
-  --color-navy: #08245F;
-  --color-blue: #075FE5;
-  --color-blue-700: #075FE5;
-  --color-blue-500: #1688F5;
-  --color-blue-bright: #1688F5;
+  --color-navy-900: #063B70;
+  --color-navy-800: #0A4D8C;
+  --color-navy: #063B70;
+  --color-blue: #087FC5;
+  --color-blue-700: #087FC5;
+  --color-blue-500: #20A9E8;
+  --color-blue-bright: #20A9E8;
   --color-sky-300: #8DDCFF;
-  --color-sky-100: #EAF7FF;
-  --color-sky: #EAF7FF;
-  --color-sky-light: #F5F9FF;
-  --color-page-bg: #F5F9FF;
+  --color-sky-100: #EAF6FF;
+  --color-sky: #EAF6FF;
+  --color-sky-light: #F3FAFF;
+  --color-page-bg: #EAF6FF;
   --color-white: #FFFFFF;
-  --color-yellow: #FFD21F;
-  --color-pink: #F31B73;
-  --color-orange: #FF792D;
-  --color-green: #72B83C;
-  --color-text: #08245F;
-  --color-muted: #536987;
-  --color-border: #DCE8F6;
+  --color-yellow: #FFD600;
+  --color-whatsapp: #08B64B;
+  --color-text: #063B70;
+  --color-muted: #66839D;
+  --color-border: #D6EAF8;
 
   --font-heading: "Poppins", "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
@@ -31,10 +29,10 @@
   --radius-panel: 26px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 8px 22px rgba(8, 36, 95, 0.09);
-  --shadow-panel: 0 12px 28px rgba(8, 36, 95, 0.14);
+  --shadow-card: 0 8px 22px rgba(6, 59, 112, 0.08);
+  --shadow-panel: 0 12px 28px rgba(6, 59, 112, 0.13);
 
-  --page-gutter: 24px;
+  --page-gutter: 20px;
   --content-max: 1200px;
 
   /* Preserved variables for existing dark secondary routes */

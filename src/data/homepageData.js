@@ -1,16 +1,14 @@
 /**
  * Verified configuration & informational content for Lighthouse Waterpark & Resort Mini App.
- * Business facts, timings, package rates, offer details, contact numbers, social profiles,
- * and map coordinates are sourced directly from the existing Lighthouse Waterpark codebase
- * (offersStore.js, FamilyPicnic.jsx, SchoolPicnic.jsx, Footer.jsx, FAQPage.jsx, Chatbot.jsx).
- * Online booking & payment actions redirect to https://lighthousewaterpark.com/.
+ * Aligned with documents/lighthouse_mini_app_design.md & documents/implementation-prompt.md.
+ * Business details, timings, contact numbers, coordinates, and attraction counts are verified
+ * against the official Lighthouse codebase (index.html, FAQPage.jsx, AmusementParkPage.jsx, Chatbot.jsx).
  */
 
 export const OFFICIAL_WEBSITE_URL = 'https://lighthousewaterpark.com/';
 
 /**
- * Builds an official lighthousewaterpark.com URL that auto-opens and pre-fills
- * the "Plan Your Journey" enquiry modal with visitor selections from the mini app.
+ * Builds an official lighthousewaterpark.com URL that pre-fills the "Plan Your Journey" modal.
  */
 export function buildWebsiteEnquiryUrl({
   visitDate = '',
@@ -20,7 +18,7 @@ export function buildWebsiteEnquiryUrl({
   phone = '',
   email = '',
   notes = '',
-  packageLabel = '',
+  enquiryType = '',
 } = {}) {
   const url = new URL(OFFICIAL_WEBSITE_URL);
   url.searchParams.set('reserve', '1');
@@ -31,7 +29,7 @@ export function buildWebsiteEnquiryUrl({
   if (phone.trim()) url.searchParams.set('phone', phone.trim());
   if (email.trim()) url.searchParams.set('email', email.trim());
 
-  const combinedNotes = [packageLabel ? `Interested in: ${packageLabel}` : '', notes.trim()]
+  const combinedNotes = [enquiryType ? `Enquiry Type: ${enquiryType}` : '', notes.trim()]
     .filter(Boolean)
     .join(' — ');
   if (combinedNotes) url.searchParams.set('notes', combinedNotes);
@@ -45,9 +43,15 @@ export const PARK_INFO = {
   tagline: 'Make Memories, Splash Together!',
   logoSrc: '/assets/Home/images/logo.png',
   officialWebsite: OFFICIAL_WEBSITE_URL,
-  addressShort: 'NH 44, Mansar, Nagpur',
+  addressShort: 'Mansar, Near Nagpur',
+  addressLine: 'NH 44, Mansar, Nagpur',
   addressFull: 'NH 44, Mansar, Nagpur, Maharashtra - 441105',
   corporateOffice: 'Suryakiran Complex, Plot No.1, Opposite VNIT Main Gate, Bajaj Nagar, Nagpur - 440010',
+  distanceNote: 'Located along NH 44 in Mansar, approx. 40 km from Nagpur city, with complimentary guest parking.',
+  geo: {
+    lat: 21.3900505,
+    lng: 79.2588211,
+  },
   phones: [
     { display: '+91 62 6262 3303', href: 'tel:+916262623303' },
     { display: '+91 62 6262 3301', href: 'tel:+916262623301' },
@@ -61,11 +65,14 @@ export const PARK_INFO = {
   googleMapsUrl:
     'https://www.google.com/maps/place/Lighthouse+Waterpark+%26+Resort/@21.3900505,79.2588211,17z/data=!3m1!4b1!4m6!3m5!1s0x3bd4d14c735b6dc5:0xba1306d1d08a3d3e!8m2!3d21.3900505!4d79.2588211!16s%2Fg%2F11fpszmblf',
   locationPhoto: '/assets/Resort/images/Resort.webp',
+  // Confirmed overall daily schedule from Structured Data (10:00 AM - 6:00 PM) + zone schedules
+  parkHoursSummary: '10:00 AM – 6:00 PM',
+  attractionsSummary: '15+ Water Slides | 10+ Rides',
   timings: [
+    { zone: 'Main Park & Suvi Bird Park', hours: '10:00 AM – 6:00 PM', note: 'Open daily at NH 44, Mansar' },
     { zone: 'Waterpark', hours: '10:00 AM – 4:00 PM', note: 'Slides, Wave Pool & Kids Splash Zone' },
-    { zone: 'Theme / Amusement Park', hours: '12:00 PM – 7:00 PM', note: 'Thrill rides & kids play zone' },
-    { zone: 'Suvi Bird Park', hours: '10:00 AM – 6:00 PM', note: 'Bird feeding 11:00 AM – 3:30 PM' },
-    { zone: 'Aqua Park Mermaid Show', hours: '12:00 PM, 3:00 PM & 5:30 PM', note: 'Daily live underwater shows' },
+    { zone: 'Amusement Park', hours: '12:00 PM – 7:00 PM', note: '11 thrill, family & kids rides' },
+    { zone: 'Mermaid & Aquarium Show', hours: '12:00 PM, 3:00 PM & 5:30 PM', note: 'Three live underwater shows daily' },
   ],
   socials: [
     {
@@ -93,249 +100,231 @@ export const PARK_INFO = {
 
 export const HERO_SLIDES = [
   {
-    id: 'midweek-special',
-    ribbon: 'Midweek Special',
-    headline: '10% OFF',
-    subtitle: 'on all Bookings',
+    id: 'experience-the-fun',
+    titleLine1: 'Experience',
+    titleAccent: 'the Fun!',
+    subtitle: 'Water Slides • Rides • Resort',
     ctaLabel: 'Book Now',
-    ctaHref: OFFICIAL_WEBSITE_URL,
-    isExternal: true,
-    image: '/assets/Home/images/hero-splash.png',
-    imageAlt: 'Boy splashing joyfully beneath bright blue sky and colorful water slides at Lighthouse Waterpark',
+    ctaTo: '/book',
+    image: '/assets/Gallery/optimized/DJI_20260211150233_0117_D.webp',
+    imageAlt: 'Colorful multi-lane water slide complex and pool at Lighthouse Waterpark & Resort',
     imagePosition: '76% 42%',
   },
   {
-    id: 'splash-happiness',
-    ribbon: "Nagpur's Favourite",
-    headline: '40+ RIDES',
-    subtitle: 'Waterpark, Wave Pool & Bird Park',
-    ctaLabel: 'Explore Tickets',
-    ctaTo: '/tickets',
-    isExternal: false,
-    image: '/assets/Gallery/optimized/DJI_20260211150233_0117_D.webp',
-    imageAlt: 'Colorful multi-lane water slides and pool at Lighthouse Waterpark',
-    imagePosition: '70% 35%',
+    id: 'wave-and-thrills',
+    titleLine1: 'Dive Into',
+    titleAccent: 'Thrills!',
+    subtitle: '15+ Water Slides • Wave Pool • Shows',
+    ctaLabel: 'Book Now',
+    ctaTo: '/book',
+    image: '/assets/Gallery/optimized/DJI_20260211151326_0150_D.webp',
+    imageAlt: 'Visitors zooming down the yellow and blue water slides at Lighthouse Waterpark',
+    imagePosition: '72% 45%',
   },
   {
-    id: 'waterfall-escape',
-    ribbon: 'Family & Groups',
-    headline: 'SPLASH DAY',
-    subtitle: 'NH 44, Mansar, Nagpur',
-    ctaLabel: 'Explore Offers',
-    ctaTo: '/offers',
-    isExternal: false,
+    id: 'family-getaway',
+    titleLine1: 'All-Day',
+    titleAccent: 'Family Escape',
+    subtitle: 'Mansar, Near Nagpur • Open 10 AM – 6 PM',
+    ctaLabel: 'Explore Attractions',
+    ctaTo: '/top-attractions',
     image: '/assets/Common/images/waterPark.webp',
-    imageAlt: 'Guests enjoying the main waterfall pool at Lighthouse Waterpark',
-    imagePosition: 'center center',
+    imageAlt: 'Lighthouse Waterpark rock waterfall pool with swimmers surrounded by greenery',
+    imagePosition: '62% 38%',
   },
 ];
 
-export const MENU_SHORTCUTS = [
-  { id: 'home', label: 'Home', action: 'home' },
-  { id: 'offers', label: 'Offers', to: '/offers' },
-  { id: 'tickets', label: 'Tickets', to: '/tickets' },
-  { id: 'attractions', label: 'Attractions', action: 'scroll-attractions' },
-  { id: 'timings', label: 'Timings', action: 'timings' },
-  { id: 'location', label: 'Location', action: 'scroll-location' },
-  { id: 'gallery', label: 'Gallery', to: '/gallery' },
-  { id: 'contact', label: 'Contact Us', to: '/contact' },
-];
-
-export const ATTRACTIONS_DATA = [
+export const EXPLORE_TILES = [
   {
     id: 'water-slides',
     title: 'Water Slides',
-    subtitle: 'Thrill for all ages',
-    image: '/assets/Gallery/optimized/DJI_20260211150233_0117_D.webp',
-    alt: 'Colorful curved water slides at Lighthouse Waterpark & Resort',
-    to: '/aqua-park',
-    highlightArrow: false,
+    image: '/assets/Gallery/optimized/DJI_20260211151326_0150_D.webp',
+    alt: 'High-speed yellow and blue water slides at Lighthouse Waterpark',
+    to: '/top-attractions',
   },
   {
     id: 'wave-pool',
     title: 'Wave Pool',
-    subtitle: 'Feel the waves',
     image: '/assets/Common/images/waterPark.webp',
-    alt: 'Guests splashing in the Lighthouse Waterpark pool beneath the rock waterfall',
-    to: '/family-picnic',
-    highlightArrow: false,
+    alt: 'Guests splashing beneath the Lighthouse rock waterfall pool',
+    to: '/experiences',
   },
   {
     id: 'kids-splash-zone',
     title: 'Kids Splash Zone',
-    subtitle: 'Fun for little ones',
     image: '/assets/Gallery/optimized/P1106739.webp',
-    alt: 'Colorful kids splash zone with tipping buckets and water fountains at Lighthouse Waterpark',
+    alt: 'Colorful tipping buckets and water fountains for kids',
+    to: '/experiences',
+  },
+  {
+    id: 'amusement-park',
+    title: 'Amusement Park',
+    image: '/assets/AmusementPark/images/amusement_park_hero.png',
+    alt: 'Ferris wheel, roller coaster and amusement rides at Lighthouse',
     to: '/amusement-park',
-    highlightArrow: true,
+  },
+];
+
+export const QUICK_LINKS = [
+  {
+    id: 'visit-website',
+    label: 'Visit Website',
+    icon: 'globe',
+    externalHref: OFFICIAL_WEBSITE_URL,
+  },
+  {
+    id: 'photo-gallery',
+    label: 'Photo Gallery',
+    icon: 'image',
+    to: '/gallery',
+  },
+  {
+    id: 'location-directions',
+    label: 'Location & Directions',
+    icon: 'map-pin',
+    to: '/location',
+  },
+  {
+    id: 'group-events',
+    label: 'Group & Events',
+    icon: 'users',
+    to: '/book?type=Group+%26+Events',
   },
 ];
 
 export const EXPERIENCES_DATA = [
   {
+    id: 'water-slides',
+    title: 'Water Slides',
+    description: 'Thrilling slides for all ages',
+    image: '/assets/Gallery/optimized/DJI_20260211150233_0117_D.webp',
+    alt: 'Multi-lane curved water slides above emerald pool',
+    to: '/top-attractions',
+  },
+  {
+    id: 'wave-pool',
+    title: 'Wave Pool',
+    description: 'Feel the waves of excitement',
+    image: '/assets/Common/images/waterPark.webp',
+    alt: 'Visitors enjoying waves and waterfalls in the main pool',
+    to: '/aqua-park',
+  },
+  {
+    id: 'kids-splash-zone',
+    title: 'Kids Splash Zone',
+    description: 'Safe & fun zone for little ones',
+    image: '/assets/Gallery/optimized/P1106739.webp',
+    alt: 'Tipping splash buckets and play fountains for children',
+    to: '/family-picnic',
+  },
+  {
+    id: 'amusement-park',
+    title: 'Amusement Park',
+    description: '10+ Rides for endless fun',
+    image: '/assets/AmusementPark/images/amusement_park_hero.png',
+    alt: 'Ferris wheel and thrilling dry rides',
+    to: '/amusement-park',
+  },
+  {
     id: 'family-fun',
     title: 'Family Fun',
+    description: 'Create memories together',
+    image: '/assets/Home/images/hero-splash.png',
+    alt: 'Happy child splashing in a waterpark tube under blue skies',
     to: '/family-picnic',
-    bgTint: 'from-[#EAF7FF] to-[#F5FAFF]',
-  },
-  {
-    id: 'group-bookings',
-    title: 'Group Bookings',
-    to: '/school-picnic',
-    bgTint: 'from-[#FFF1DB] to-[#FFF8EC]',
-  },
-  {
-    id: 'corporate-events',
-    title: 'Corporate Events',
-    to: '/weddings-events',
-    bgTint: 'from-[#E5ECFF] to-[#F3F6FF]',
   },
 ];
 
-export const OFFERS_FILTER_TABS = [
-  { id: 'all', label: 'All Offers' },
-  { id: 'family', label: 'Family' },
-  { id: 'couple', label: 'Couple' },
-  { id: 'school-picnic', label: 'School Picnic' },
-];
-
-/**
- * Confirmed active offers & packages from offersStore.js, FamilyPicnic.jsx, and SchoolPicnic.jsx.
- * Only verified rates, discounts, and eligibility details present in the codebase are listed.
- */
-export const GENERAL_OFFERS_DATA = [
+export const TOP_ATTRACTIONS_CARDS = [
   {
-    id: 'offer-splashology',
-    badge: 'Best Deal',
-    badgeClass: 'bg-[#FFE4EF] text-[#F31B73]',
-    categories: ['family'],
-    title: 'Splashology Buy 1 Get 1',
-    highlight: 'Buy 1 Get 1 Free · ₹900',
-    validity: 'For all visitors · Online terms apply',
-    image: '/assets/Gallery/optimized/DJI_20260211151326_0150_D.webp',
-    alt: 'Guests sliding down bright water slides at Lighthouse Waterpark',
-    href: OFFICIAL_WEBSITE_URL,
-  },
-  {
-    id: 'offer-family-combo',
-    badge: 'Family Pack',
-    badgeClass: 'bg-[#FFF0DB] text-[#FF792D]',
-    categories: ['family'],
-    title: 'Family Fun Combo',
-    highlight: 'Park + Buffet Lunch · ₹1,250',
-    validity: 'Child ₹800 · Bird feeding & resort pool',
-    image: '/assets/Common/images/waterPark.webp',
-    alt: 'Families splashing in the main waterfall pool at Lighthouse Waterpark',
-    href: `${OFFICIAL_WEBSITE_URL}family-picnic`,
-  },
-  {
-    id: 'offer-monday-couple',
-    badge: 'Couple Offer',
-    badgeClass: 'bg-[#FFE4EF] text-[#F31B73]',
-    categories: ['couple'],
-    title: 'Monday Couple Offer',
-    highlight: '50% Off (BOGO) · ₹600',
-    validity: 'Valid every Monday · Was ₹1,200',
-    image: '/assets/Resort/images/Resort.webp',
-    alt: 'Poolside resort getaway at Lighthouse Waterpark & Resort',
-    href: OFFICIAL_WEBSITE_URL,
-  },
-  {
-    id: 'offer-school-picnic',
-    badge: 'School Picnic',
-    badgeClass: 'bg-[#ECF7E4] text-[#4E8C21]',
-    categories: ['school-picnic'],
-    title: 'School & Group Picnic',
-    highlight: '₹450 – ₹650 / student',
-    validity: 'Min. 30 students · 1 teacher free / 15',
-    image: '/assets/Gallery/optimized/P1106739.webp',
-    alt: 'Kids splash zone with tipping buckets at Lighthouse Waterpark',
-    href: `${OFFICIAL_WEBSITE_URL}school-picnic`,
-  },
-  {
-    id: 'offer-friends-day',
-    badge: 'Group Combo',
-    badgeClass: 'bg-[#EAF7FF] text-[#075FE5]',
-    categories: ['family'],
-    title: 'Friends Day Offer',
-    highlight: 'Entry + Lunch & Snacks · ₹800',
-    validity: 'Per person · Waterpark & meals',
+    id: 'water-slides',
+    title: '15+ Water Slides',
+    subtitle: 'Feel the thrill',
+    highlights: 'Rainbow Tunnel • Free Fall • Twisty Turvy • Wave Pool',
     image: '/assets/Gallery/optimized/DJI_20260211150233_0117_D.webp',
-    alt: 'Multi-lane water slides and pool at Lighthouse Waterpark',
-    href: OFFICIAL_WEBSITE_URL,
+    alt: 'Towering multi-lane Lighthouse Waterpark slides',
+    imagePosition: 'center center',
+    to: '/aqua-park',
   },
   {
-    id: 'offer-student-special',
-    badge: '25% Off',
-    badgeClass: 'bg-[#EAF7FF] text-[#075FE5]',
-    categories: ['school-picnic', 'family'],
-    title: 'Student Special',
-    highlight: '25% Off · ₹750 (was ₹1,000)',
-    validity: 'College ID required at counter',
-    image: '/assets/Gallery/optimized/DJI_20260211151438_0152_D.webp',
-    alt: 'Colorful waterplay structures at Lighthouse Waterpark',
-    href: OFFICIAL_WEBSITE_URL,
+    id: 'amusement-rides',
+    title: '10+ Rides',
+    subtitle: 'Non-stop excitement',
+    highlights: 'Giant Swing • Columbus Ship • Zero Gravity • Carousel',
+    image: '/assets/AmusementPark/images/ans.jpg',
+    alt: 'Amusement park Ferris wheel and roller coasters under clear sky',
+    imagePosition: 'center center',
+    to: '/amusement-park',
   },
 ];
 
-/**
- * Confirmed packages & pricing tiers from FamilyPicnic.jsx and Chatbot.jsx:
- * - Only Park Entry from ₹600 / Standard Day Outing ₹900 weekday (₹1,000 weekend, ₹600 child 2-5 yrs)
- * - Premium Family Combo ₹1,250 per person (₹800 child 2-5 yrs)
- * - Picnic Room Package ₹3,999 per couple / day
- */
-export const TICKET_PACKAGES_DATA = [
+export const MORE_MENU_ROWS = [
   {
-    id: 'general-entry',
-    title: 'General Entry',
-    subtitle: 'Standard Day Outing',
-    description: 'Waterpark slides, Wave Pool, Suvi Bird Park & Shows',
-    priceDisplay: '₹900',
-    priceUnit: '/ adult',
-    confirmedDetail: 'Only Park ₹600 · Weekend ₹1,000 · Child ₹600',
-    image: '/assets/Gallery/optimized/DJI_20260211150233_0117_D.webp',
-    alt: 'Waterpark Entry slides at Lighthouse Waterpark',
-    href: OFFICIAL_WEBSITE_URL,
+    id: 'timings',
+    title: 'Timings',
+    subtitle: PARK_INFO.parkHoursSummary,
+    icon: 'clock',
+    action: 'timings',
   },
   {
-    id: 'premium-pass',
-    title: 'Premium Pass',
-    subtitle: 'Premium Family Combo',
-    description: 'All rides + Unlimited Buffet Lunch & Resort Pool',
-    priceDisplay: '₹1,250',
-    priceUnit: '/ person',
-    confirmedDetail: 'Includes Buffet Lunch, Bird Feeding & Resort Pool · Child ₹800',
-    image: '/assets/Common/images/waterPark.webp',
-    alt: 'Lighthouse Waterpark and waterfall pool',
-    href: `${OFFICIAL_WEBSITE_URL}family-picnic`,
+    id: 'location',
+    title: 'Location & Directions',
+    subtitle: PARK_INFO.addressShort,
+    icon: 'map-pin',
+    to: '/location',
   },
   {
-    id: 'vip-experience',
-    title: 'VIP Experience',
-    subtitle: 'Picnic Room Package',
-    description: 'AC Deluxe Room (10 AM–6 PM) + 2 Adult Passes & Meals',
-    priceDisplay: '₹3,999',
-    priceUnit: '/ couple',
-    confirmedDetail: 'Private AC room + Breakfast, Lunch & Evening Tea',
-    image: '/assets/Resort/images/Resort.webp',
-    alt: 'Lighthouse Resort pool and AC deluxe cottages',
-    href: `${OFFICIAL_WEBSITE_URL}family-picnic`,
+    id: 'attractions',
+    title: 'Attractions',
+    subtitle: PARK_INFO.attractionsSummary,
+    icon: 'waves',
+    to: '/top-attractions',
   },
+  {
+    id: 'general-enquiry',
+    title: 'General Enquiry',
+    subtitle: 'Have a Query?',
+    icon: 'mail',
+    to: '/book?type=General+Enquiry',
+  },
+  {
+    id: 'group-events',
+    title: 'Group & Events',
+    subtitle: 'Plan Your Group Visit',
+    icon: 'users',
+    to: '/book?type=Group+%26+Events',
+  },
+  {
+    id: 'help-support',
+    title: 'Help & Support',
+    subtitle: "We're Here to Help",
+    icon: 'help',
+    action: 'help',
+  },
+];
+
+export const ENQUIRY_TYPES = [
+  'Park Booking / Tickets',
+  'General Enquiry',
+  'Group & Events',
+  'School Picnic',
+  'Family & Resort Stay',
 ];
 
 export const DRAWER_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Offers & Deals', to: '/offers' },
-  { label: 'Tickets & Packages', to: '/tickets' },
+  { label: 'Experiences', to: '/experiences' },
+  { label: 'Top Attractions', to: '/top-attractions' },
+  { label: 'Gallery', to: '/gallery' },
+  { label: 'Book Online', to: '/book' },
+  { label: 'Location & Directions', to: '/location' },
+  { label: 'General Enquiry', to: '/book?type=General+Enquiry' },
   { label: 'More & Support', to: '/more' },
   { label: 'Aqua Park & Mermaid Show', to: '/aqua-park' },
   { label: 'Amusement Park', to: '/amusement-park' },
   { label: 'Suvi Bird Park', to: '/bird-park' },
   { label: 'Family Picnic Packages', to: '/family-picnic' },
   { label: 'School & Group Picnics', to: '/school-picnic' },
-  { label: 'Corporate & Events', to: '/weddings-events' },
-  { label: 'Photo Gallery', to: '/gallery' },
-  { label: 'Park Rules & Guidelines', to: '/rules' },
   { label: 'FAQ', to: '/faq' },
   { label: 'Contact Us', to: '/contact' },
 ];

@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build && node scripts/generate-config.js",
     "lint": "eslint .",
-    "lint:miniapp": "eslint src/App.jsx src/components/HomePage.jsx src/components/OffersPage.jsx src/components/TicketsPage.jsx src/components/MorePage.jsx src/components/home src/data/homepageData.js",
+    "lint:miniapp": "eslint src/App.jsx src/components/HomePage.jsx src/components/ExperiencesPage.jsx src/components/TopAttractionsPage.jsx src/components/GalleryPage.jsx src/components/LocationPage.jsx src/components/BookOnlinePage.jsx src/components/ThankYouPage.jsx src/components/MorePage.jsx src/components/home src/data/homepageData.js src/data/galleryData.js",
     "deploy": "wrangler deploy --keep-vars",
     "preview": "vite preview"
   },

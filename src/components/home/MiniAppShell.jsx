@@ -4,14 +4,17 @@ import { AnimatePresence, motion as Motion, useReducedMotion } from 'framer-moti
 import BrandHeader from './BrandHeader';
 import HomeWaveFooter from './HomeWaveFooter';
 import BottomNav from './BottomNav';
-import { TimingsModal } from './InfoModals';
-import BookingRedirectModal from './BookingRedirectModal';
+import { HelpSupportModal, TimingsModal } from './InfoModals';
 
 const TAB_ORDER = {
   '/': 0,
-  '/offers': 1,
-  '/tickets': 2,
+  '/experiences': 1,
+  '/top-attractions': 1,
+  '/gallery': 2,
   '/more': 3,
+  '/location': 3,
+  '/book': 4,
+  '/thank-you': 5,
 };
 
 function getTomorrowISO() {
@@ -26,16 +29,13 @@ function getTomorrowISO() {
 const MiniAppShellContext = createContext({
   openDrawer: () => {},
   openTimings: () => {},
-  openEnquiryModal: () => {},
+  openHelp: () => {},
   visitDate: '',
   setVisitDate: () => {},
   adults: 2,
   setAdults: () => {},
   childrenCount: 0,
   setChildrenCount: () => {},
-  selectedPackageId: '',
-  setSelectedPackageId: () => {},
-  lastRedirectUrl: '',
 });
 
 // eslint-disable-next-line react-refresh/only-export-components
@@ -46,19 +46,19 @@ export function useMiniAppShell() {
 const pageVariants = {
   enter: ({ direction, reduced }) => ({
     opacity: 0,
-    x: reduced ? 0 : direction * 24,
+    x: reduced ? 0 : direction * 22,
   }),
   center: {
     opacity: 1,
     x: 0,
     transition: {
-      duration: 0.24,
+      duration: 0.22,
       ease: [0.22, 1, 0.36, 1],
     },
   },
   exit: ({ direction, reduced }) => ({
     opacity: 0,
-    x: reduced ? 0 : direction * -18,
+    x: reduced ? 0 : direction * -16,
     transition: {
       duration: 0.14,
       ease: [0.4, 0, 1, 1],
@@ -72,21 +72,10 @@ export default function MiniAppShell({ children }) {
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [timingsOpen, setTimingsOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const [visitDate, setVisitDate] = useState(() => getTomorrowISO());
   const [adults, setAdults] = useState(2);
   const [childrenCount, setChildrenCount] = useState(0);
-  const [selectedPackageId, setSelectedPackageId] = useState('');
-  const [contactInfo, setContactInfo] = useState({
-    fullName: '',
-    phone: '',
-    email: '',
-    notes: '',
-  });
-  const [enquiryModal, setEnquiryModal] = useState({
-    isOpen: false,
-    packageLabel: '',
-  });
-  const [lastRedirectUrl, setLastRedirectUrl] = useState('');
 
   const [navState, setNavState] = useState({
     path: location.pathname,
@@ -106,20 +95,18 @@ export default function MiniAppShell({ children }) {
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
+  const isThankYouScreen = location.pathname === '/thank-you';
+
   const contextValue = {
     openDrawer: () => setDrawerOpen(true),
     openTimings: () => setTimingsOpen(true),
-    openEnquiryModal: (packageLabel = '') =>
-      setEnquiryModal({ isOpen: true, packageLabel }),
+    openHelp: () => setHelpOpen(true),
     visitDate,
     setVisitDate,
     adults,
     setAdults,
     childrenCount,
     setChildrenCount,
-    selectedPackageId,
-    setSelectedPackageId,
-    lastRedirectUrl,
   };
 
   const transitionCustom = {
@@ -129,13 +116,15 @@ export default function MiniAppShell({ children }) {
 
   return (
     <MiniAppShellContext.Provider value={contextValue}>
-      <div className="min-h-screen bg-[#F5F9FF] text-[#08245F] flex flex-col">
-        <BrandHeader
-          isDrawerOpen={drawerOpen}
-          onOpenDrawer={() => setDrawerOpen(true)}
-          onCloseDrawer={() => setDrawerOpen(false)}
-          onTimingsClick={() => setTimingsOpen(true)}
-        />
+      <div className="min-h-screen bg-[#EAF6FF] text-[#063B70] flex flex-col">
+        {!isThankYouScreen && (
+          <BrandHeader
+            isDrawerOpen={drawerOpen}
+            onOpenDrawer={() => setDrawerOpen(true)}
+            onCloseDrawer={() => setDrawerOpen(false)}
+            onTimingsClick={() => setTimingsOpen(true)}
+          />
+        )}
 
         <main className="flex-1 overflow-x-clip">
           <AnimatePresence
@@ -157,23 +146,12 @@ export default function MiniAppShell({ children }) {
           </AnimatePresence>
         </main>
 
-        <HomeWaveFooter />
+        {!isThankYouScreen && <HomeWaveFooter />}
 
-        <BottomNav />
+        {!isThankYouScreen && <BottomNav />}
 
         <TimingsModal isOpen={timingsOpen} onClose={() => setTimingsOpen(false)} />
-
-        <BookingRedirectModal
-          isOpen={enquiryModal.isOpen}
-          onClose={() => setEnquiryModal({ isOpen: false, packageLabel: '' })}
-          visitDate={visitDate}
-          adults={adults}
-          childrenCount={childrenCount}
-          packageLabel={enquiryModal.packageLabel}
-          contactInfo={contactInfo}
-          onContactChange={setContactInfo}
-          onRedirectTriggered={(url) => setLastRedirectUrl(url)}
-        />
+        <HelpSupportModal isOpen={helpOpen} onClose={() => setHelpOpen(false)} />
       </div>
     </MiniAppShellContext.Provider>
   );

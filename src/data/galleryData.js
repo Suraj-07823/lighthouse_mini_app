@@ -1,233 +1,202 @@
 export const galleryData = [
-    {
-        id: 10,
-        src: "/assets/Gallery/optimized/DJI_20260211150233_0117_D.webp",
-        alt: "DJI_20260211150233_0117_D",
-        category: "Waterpark Gallery",
-        caption: "DJI_20260211150233_0117_D"
-    },
-    {
-        id: 11,
-        src: "/assets/Gallery/optimized/DJI_20260211151326_0150_D.webp",
-        alt: "DJI_20260211151326_0150_D",
-        category: "Waterpark Gallery",
-        caption: "DJI_20260211151326_0150_D"
-    },
-    {
-        id: 12,
-        src: "/assets/Gallery/optimized/DJI_20260211151438_0152_D.webp",
-        alt: "DJI_20260211151438_0152_D",
-        category: "Waterpark Gallery",
-        caption: "DJI_20260211151438_0152_D"
-    },
-    {
-        id: 13,
-        src: "/assets/Gallery/optimized/DSC07853.webp",
-        alt: "DSC07853",
-        category: "Waterpark Gallery",
-        caption: "DSC07853"
-    },
-    {
-        id: 14,
-        src: "/assets/Gallery/optimized/DSC08141.webp",
-        alt: "DSC08141",
-        category: "Waterpark Gallery",
-        caption: "DSC08141"
-    },
-    {
-        id: 15,
-        src: "/assets/Gallery/optimized/DSC08365.webp",
-        alt: "DSC08365",
-        category: "Waterpark Gallery",
-        caption: "DSC08365"
-    },
-    {
-        id: 16,
-        src: "/assets/Gallery/optimized/DSC08466.webp",
-        alt: "DSC08466",
-        category: "Waterpark Gallery",
-        caption: "DSC08466"
-    },
-    {
-        id: 17,
-        src: "/assets/Gallery/optimized/DSC09303.webp",
-        alt: "DSC09303",
-        category: "Waterpark Gallery",
-        caption: "DSC09303"
-    },
-    {
-        id: 18,
-        src: "/assets/Gallery/optimized/DSC09316.webp",
-        alt: "DSC09316",
-        category: "Waterpark Gallery",
-        caption: "DSC09316"
-    },
-    {
-        id: 19,
-        src: "/assets/Gallery/optimized/P1092779.webp",
-        alt: "P1092779",
-        category: "Waterpark Gallery",
-        caption: "P1092779"
-    },
-    {
-        id: 20,
-        src: "/assets/Gallery/optimized/P1092824.webp",
-        alt: "P1092824",
-        category: "Waterpark Gallery",
-        caption: "P1092824"
-    },
-    {
-        id: 21,
-        src: "/assets/Gallery/optimized/P1093393.webp",
-        alt: "P1093393",
-        category: "Waterpark Gallery",
-        caption: "P1093393"
-    },
-    {
-        id: 22,
-        src: "/assets/Gallery/optimized/P1094145.webp",
-        alt: "P1094145",
-        category: "Waterpark Gallery",
-        caption: "P1094145"
-    },
-    {
-        id: 23,
-        src: "/assets/Gallery/optimized/P1094153.webp",
-        alt: "P1094153",
-        category: "Waterpark Gallery",
-        caption: "P1094153"
-    },
-    {
-        id: 24,
-        src: "/assets/Gallery/optimized/P1094156.webp",
-        alt: "P1094156",
-        category: "Waterpark Gallery",
-        caption: "P1094156"
-    },
-    {
-        id: 25,
-        src: "/assets/Gallery/optimized/P1094174.webp",
-        alt: "P1094174",
-        category: "Waterpark Gallery",
-        caption: "P1094174"
-    },
-    {
-        id: 26,
-        src: "/assets/Gallery/optimized/P1094473.webp",
-        alt: "P1094473",
-        category: "Waterpark Gallery",
-        caption: "P1094473"
-    },
-    {
-        id: 27,
-        src: "/assets/Gallery/optimized/P1094802.webp",
-        alt: "P1094802",
-        category: "Waterpark Gallery",
-        caption: "P1094802"
-    },
-    {
-        id: 28,
-        src: "/assets/Gallery/optimized/P1094809.webp",
-        alt: "P1094809",
-        category: "Waterpark Gallery",
-        caption: "P1094809"
-    },
-    {
-        id: 29,
-        src: "/assets/Gallery/optimized/P1094848.webp",
-        alt: "P1094848",
-        category: "Waterpark Gallery",
-        caption: "P1094848"
-    },
-    {
-        id: 30,
-        src: "/assets/Gallery/optimized/P1094853.webp",
-        alt: "P1094853",
-        category: "Waterpark Gallery",
-        caption: "P1094853"
-    },
-    {
-        id: 31,
-        src: "/assets/Gallery/optimized/P1094893.webp",
-        alt: "P1094893",
-        category: "Waterpark Gallery",
-        caption: "P1094893"
-    },
-    {
-        id: 32,
-        src: "/assets/Gallery/optimized/P1094903.webp",
-        alt: "P1094903",
-        category: "Waterpark Gallery",
-        caption: "P1094903"
-    },
-    {
-        id: 33,
-        src: "/assets/Gallery/optimized/P1094904.webp",
-        alt: "P1094904",
-        category: "Waterpark Gallery",
-        caption: "P1094904"
-    },
-    {
-        id: 34,
-        src: "/assets/Gallery/optimized/P1094950.webp",
-        alt: "P1094950",
-        category: "Waterpark Gallery",
-        caption: "P1094950"
-    },
-    {
-        id: 35,
-        src: "/assets/Gallery/optimized/P1106706.webp",
-        alt: "P1106706",
-        category: "Waterpark Gallery",
-        caption: "P1106706"
-    },
-    {
-        id: 36,
-        src: "/assets/Gallery/optimized/P1106739.webp",
-        alt: "P1106739",
-        category: "Waterpark Gallery",
-        caption: "P1106739"
-    },
-    {
-        id: 37,
-        src: "/assets/Gallery/optimized/P1106913.webp",
-        alt: "P1106913",
-        category: "Waterpark Gallery",
-        caption: "P1106913"
-    },
-    {
-        id: 38,
-        src: "/assets/Gallery/optimized/P1108422.webp",
-        alt: "P1108422",
-        category: "Waterpark Gallery",
-        caption: "P1108422"
-    },
-    {
-        id: 39,
-        src: "/assets/Gallery/optimized/P1108475.webp",
-        alt: "P1108475",
-        category: "Waterpark Gallery",
-        caption: "P1108475"
-    },
-    {
-        id: 40,
-        src: "/assets/Gallery/optimized/P1108649.webp",
-        alt: "P1108649",
-        category: "Waterpark Gallery",
-        caption: "P1108649"
-    },
-    {
-        id: 41,
-        src: "/assets/Gallery/optimized/P1108729.webp",
-        alt: "P1108729",
-        category: "Waterpark Gallery",
-        caption: "P1108729"
-    },
-    {
-        id: 42,
-        src: "/assets/Gallery/optimized/P1108734.webp",
-        alt: "P1108734",
-        category: "Waterpark Gallery",
-        caption: "P1108734"
-    }
+  // Photos tab — Park Attractions, Resort & Bird Park architecture/scenery
+  {
+    id: 'photo-slides-tower',
+    tab: 'photos',
+    src: '/assets/Gallery/optimized/DJI_20260211150233_0117_D.webp',
+    alt: 'Lighthouse Waterpark multi-lane slides complex and emerald pool',
+    title: 'Water Slide Tower',
+    category: 'Waterpark',
+    caption: 'Multi-lane thrill slides overlooking the Lighthouse splash pool.',
+  },
+  {
+    id: 'photo-double-slides',
+    tab: 'photos',
+    src: '/assets/Gallery/optimized/DJI_20260211151326_0150_D.webp',
+    alt: 'Yellow and blue high-speed water slides surrounded by greenery',
+    title: 'High-Speed Racing Slides',
+    category: 'Waterpark',
+    caption: 'Dual yellow and blue slides for friends and family.',
+  },
+  {
+    id: 'photo-waterfall-pool',
+    tab: 'photos',
+    src: '/assets/Common/images/waterPark.webp',
+    alt: 'Lighthouse signature stone waterfall cascading into the swimming pool',
+    title: 'Waterfall & Wave Pool',
+    category: 'Waterpark',
+    caption: 'Our signature Lighthouse stone waterfall and pool deck.',
+  },
+  {
+    id: 'photo-kids-zone',
+    tab: 'photos',
+    src: '/assets/Gallery/optimized/P1106739.webp',
+    alt: 'Colorful tipping buckets and water fountain arches in the Kids Splash Zone',
+    title: 'Kids Splash Zone',
+    category: 'Kids Zone',
+    caption: 'Shallow splash pad with tipping cones and spray arches.',
+  },
+  {
+    id: 'photo-amusement-ferris',
+    tab: 'photos',
+    src: '/assets/AmusementPark/images/amusement_park_hero.png',
+    alt: 'Giant Ferris wheel and roller coasters under blue skies',
+    title: 'Amusement Park & Skywheel',
+    category: 'Rides',
+    caption: 'Giant wheel, thrill coasters, and evening family carnival.',
+  },
+  {
+    id: 'photo-bird-park-pond',
+    tab: 'photos',
+    src: '/assets/Gallery/optimized/P1106706.webp',
+    alt: 'Suvi Bird Park walk-in aviary with landscaped stream and ducks',
+    title: 'Suvi Bird Park Aviary',
+    category: 'Bird Park',
+    caption: 'Lush walk-in aviary featuring tranquil water streams and exotic birds.',
+  },
+  {
+    id: 'photo-resort-pool',
+    tab: 'photos',
+    src: '/assets/Resort/images/Resort.webp',
+    alt: 'Private cottage suites overlooking a clear resort swimming pool',
+    title: 'Resort Poolside Cottages',
+    category: 'Resort',
+    caption: 'Relaxing day-picnic and stay cottages right by the resort pool.',
+  },
+  {
+    id: 'photo-aqua-mermaid',
+    tab: 'photos',
+    src: '/assets/AquaPark/images/jalpari.webp',
+    alt: 'Live underwater Mermaid Show performance at Lighthouse Aqua Park',
+    title: 'Aqua Park Mermaid Show',
+    category: 'Shows',
+    caption: 'Daily live underwater Mermaid Show at 12:00 PM, 3:00 PM & 5:30 PM.',
+  },
+  {
+    id: 'photo-aquarium',
+    tab: 'photos',
+    src: '/assets/Gallery/optimized/P1094853.webp',
+    alt: 'School of vibrant tropical fish inside the Lighthouse Aquarium exhibit',
+    title: 'Aquarium Marine World',
+    category: 'Aqua Park',
+    caption: 'Tropical and exotic freshwater exhibits inside Aqua Park.',
+  },
+  {
+    id: 'photo-cottage-villa',
+    tab: 'photos',
+    src: '/assets/Gallery/optimized/P1108734.webp',
+    alt: 'Tiled cottage pathway surrounded by flowering garden shrubs',
+    title: 'Garden Deluxe Cottage',
+    category: 'Resort',
+    caption: 'Private air-conditioned suites nestled amidst green gardens.',
+  },
+
+  // Moments tab — Distinct visitor & experience highlights
+  {
+    id: 'moment-splash-joy',
+    tab: 'moments',
+    src: '/assets/Home/images/hero-splash.png',
+    alt: 'Young visitor cheering in a yellow inner tube beneath bright water slides',
+    title: 'Pure Splash Joy',
+    category: 'Family Moments',
+    caption: 'Sunny afternoons filled with laughter on the family slides.',
+  },
+  {
+    id: 'moment-kids-aerial',
+    tab: 'moments',
+    src: '/assets/Gallery/optimized/DJI_20260211151438_0152_D.webp',
+    alt: 'Children running through rainbow splash arches and mushroom fountains',
+    title: 'Kids Fountain Play',
+    category: 'Kids Moments',
+    caption: 'Carefree water play beneath the mushroom showers and tipping bucket.',
+  },
+  {
+    id: 'moment-bird-conures',
+    tab: 'moments',
+    src: '/assets/Gallery/optimized/P1106913.webp',
+    alt: 'Visitor surrounded by colorful Sun Conures and Blue Macaw at Suvi Bird Park',
+    title: 'Sun Conure Encounter',
+    category: 'Bird Park',
+    caption: 'Hands-on bird interaction sessions led by aviary keepers.',
+  },
+  {
+    id: 'moment-macaw-feeding',
+    tab: 'moments',
+    src: '/assets/Common/images/birdpark.webp',
+    alt: 'Close-up hand feeding of vibrant orange Sun Conures',
+    title: 'Bird Feeding Session',
+    category: 'Bird Park',
+    caption: 'Daily interactive feeding moments from 11:00 AM to 3:30 PM.',
+  },
+  {
+    id: 'moment-adventure-swing',
+    tab: 'moments',
+    src: '/assets/Gallery/optimized/P1094802.webp',
+    alt: 'Two visitors strapped into the aerial adventure swing ride',
+    title: 'Adventure Swing Thrill',
+    category: 'Adventure',
+    caption: 'Shared screams and smiles above the adventure lawns.',
+  },
+  {
+    id: 'moment-buffet-dining',
+    tab: 'moments',
+    src: '/assets/Gallery/optimized/P1108475.webp',
+    alt: 'Bright air-conditioned buffet restaurant dining hall',
+    title: 'All-Day Family Dining',
+    category: 'Dining',
+    caption: 'Cool down and refuel with unlimited North & South Indian buffet meals.',
+  },
+  {
+    id: 'moment-suite-interior',
+    tab: 'moments',
+    src: '/assets/Gallery/optimized/P1108649.webp',
+    alt: 'Cozy family bedroom suite inside Lighthouse Resort',
+    title: 'Afternoon Rest Suite',
+    category: 'Resort Stay',
+    caption: 'Clean AC family rooms ready between afternoon splash sessions.',
+  },
+  {
+    id: 'moment-macaw-portrait',
+    tab: 'moments',
+    src: '/assets/Gallery/optimized/P1092779.webp',
+    alt: 'Guest posing with twin blue-and-gold macaws at Suvi Bird Park',
+    title: 'Macaw Photo Memories',
+    category: 'Suvi Bird Park',
+    caption: 'Unforgettable portraits with exotic Blue & Gold Macaws.',
+  },
+];
+
+export const galleryVideos = [
+  {
+    id: 'vid-waterpark',
+    title: 'Waterpark Splash & Slides',
+    durationLabel: 'Official Reel',
+    src: '/assets/Home/videos/copy_7FB8DE44-838F-4D05-9466-37AE0339DE55.mp4',
+    poster: '/assets/Gallery/optimized/DJI_20260211150233_0117_D.webp',
+    description: 'Highlights from our high-speed water slides and wave pool.',
+  },
+  {
+    id: 'vid-amusement',
+    title: 'Amusement Rides in Action',
+    durationLabel: 'Thrill Clip',
+    src: '/assets/Home/videos/copy_8121842A-CD02-4CE9-87B1-D9C81267FE33.mp4',
+    poster: '/assets/AmusementPark/images/amusement_park_hero.png',
+    description: 'Roller coasters, spinning rides, and evening carnival lights.',
+  },
+  {
+    id: 'vid-aqua-zone',
+    title: 'Wave Pool & Waterfall Fun',
+    durationLabel: 'Park Highlight',
+    src: '/assets/Home/videos/copy_EECA584F-C2FB-46F9-A809-50963D646B4F.mp4',
+    poster: '/assets/Common/images/waterPark.webp',
+    description: 'Families cooling off in the main pool & rain dance zone.',
+  },
+  {
+    id: 'vid-resort-vibes',
+    title: 'Resort & Family Picnic Vibes',
+    durationLabel: 'Campus View',
+    src: '/assets/Home/videos/copy_FEEB8FCE-FA49-4803-8260-215BF7855427.mp4',
+    poster: '/assets/Resort/images/Resort.webp',
+    description: 'Poolside cottages, gardens, and weekend getaway atmosphere.',
+  },
 ];

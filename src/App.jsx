@@ -8,8 +8,11 @@ import GenericPage from './components/GenericPage';
 import TravelPage from './components/TravelPage';
 import ServicePage from './components/ServicePage';
 import HomePage from './components/HomePage';
-import OffersPage from './components/OffersPage';
-import TicketsPage from './components/TicketsPage';
+import ExperiencesPage from './components/ExperiencesPage';
+import TopAttractionsPage from './components/TopAttractionsPage';
+import LocationPage from './components/LocationPage';
+import BookOnlinePage from './components/BookOnlinePage';
+import ThankYouPage from './components/ThankYouPage';
 import MorePage from './components/MorePage';
 import MiniAppShell from './components/home/MiniAppShell';
 import GalleryPage from './components/GalleryPage';
@@ -33,7 +36,16 @@ const AmusementParkPage = lazy(() => import('./components/AmusementParkPage'));
 const AdminLogin = lazy(() => import('./components/AdminLogin'));
 const AdminEditor = lazy(() => import('./components/AdminEditor'));
 
-const MINI_APP_PATHS = ['/', '/offers', '/tickets', '/more'];
+const MINI_APP_PATHS = [
+  '/',
+  '/experiences',
+  '/gallery',
+  '/more',
+  '/top-attractions',
+  '/location',
+  '/book',
+  '/thank-you',
+];
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -58,13 +70,17 @@ function AppShell({ children }) {
 
   if (isLightMiniApp) {
     return (
-      <div className="bg-[#F5F9FF] min-h-screen text-[#08245F] selection:bg-[#075FE5] selection:text-white font-sans">
+      <div className="bg-[#EAF6FF] min-h-screen text-[#063B70] selection:bg-[#087FC5] selection:text-white font-sans">
         <MiniAppShell>
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<HomePage />} />
-            <Route path="/offers" element={<OffersPage />} />
-            <Route path="/tickets" element={<TicketsPage />} />
+            <Route path="/experiences" element={<ExperiencesPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/more" element={<MorePage />} />
+            <Route path="/top-attractions" element={<TopAttractionsPage />} />
+            <Route path="/location" element={<LocationPage />} />
+            <Route path="/book" element={<BookOnlinePage />} />
+            <Route path="/thank-you" element={<ThankYouPage />} />
           </Routes>
         </MiniAppShell>
       </div>
@@ -95,13 +111,25 @@ function App() {
         <AppShell>
           <Suspense
             fallback={
-              <div className="flex h-screen items-center justify-center bg-[#F3F8FF] text-[#082B66] font-semibold">
+              <div className="flex h-screen items-center justify-center bg-[#EAF6FF] text-[#063B70] font-semibold">
                 Loading...
               </div>
             }
           >
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path="/experiences" element={<ExperiencesPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/more" element={<MorePage />} />
+              <Route path="/top-attractions" element={<TopAttractionsPage />} />
+              <Route path="/location" element={<LocationPage />} />
+              <Route path="/book" element={<BookOnlinePage />} />
+              <Route path="/thank-you" element={<ThankYouPage />} />
+
+              {/* Offers replaced by General Enquiry per design spec */}
+              <Route path="/offers" element={<Navigate to="/book?type=General+Enquiry" replace />} />
+              <Route path="/tickets" element={<Navigate to="/book" replace />} />
+
               <Route path="/bird-park" element={<Birdpark />} />
               <Route path="/aqua-park" element={<AquaPark />} />
               <Route path="/home" element={<Home />} />
@@ -133,7 +161,6 @@ function App() {
                 }
               />
               <Route path="/travel" element={<TravelPage />} />
-              <Route path="/gallery" element={<GalleryPage />} />
               <Route
                 path="/private-jets"
                 element={
@@ -169,7 +196,7 @@ function App() {
                 }
               />
               <Route
-                path="/experiences"
+                path="/experiences-curated"
                 element={
                   <ServicePage
                     title="Curated Experiences"
@@ -217,9 +244,6 @@ function App() {
                   />
                 }
               />
-              <Route path="/offers" element={<OffersPage />} />
-              <Route path="/tickets" element={<TicketsPage />} />
-              <Route path="/more" element={<MorePage />} />
               <Route path="/admin" element={<AdminLogin />} />
               <Route
                 path="/admin/editor"
