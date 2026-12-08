@@ -53,13 +53,11 @@ export const PARK_INFO = {
     lng: 79.2588211,
   },
   phones: [
-    { display: '+91 62 6262 3303', href: 'tel:+916262623303' },
-    { display: '+91 62 6262 3301', href: 'tel:+916262623301' },
     { display: '+91 62 6262 3304', href: 'tel:+916262623304' },
   ],
   whatsapp: {
-    display: '+91 62 6262 3310',
-    href: 'https://wa.me/916262623310',
+    display: '+91 62 6262 3304',
+    href: 'https://wa.me/916262623304',
   },
   email: 'info@lighthousewaterpark.com',
   googleMapsUrl:

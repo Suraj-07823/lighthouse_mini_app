@@ -133,13 +133,9 @@ export default function ContactPage() {
                                     <h3 className="text-white font-semibold text-sm uppercase tracking-widest mb-1">Phone Number</h3>
                                     <div className="flex flex-wrap gap-x-2 gap-y-1">
                                         <a href="tel:+916262623304" className="text-cyan-400 hover:text-cyan-300 transition-colors">+91 62 6262 3304</a>
-                                        <span className="text-white/30">|</span>
-                                        <a href="tel:+916262623303" className="text-cyan-400 hover:text-cyan-300 transition-colors">+91 62 6262 3303</a>
-                                        <span className="text-white/30">|</span>
-                                        <a href="tel:+916262623301" className="text-cyan-400 hover:text-cyan-300 transition-colors">+91 62 6262 3301</a>
                                     </div>
                                     <p className="text-white/40 text-sm mt-1">
-                                        <a href="https://wa.me/916262623310" className="text-green-400 hover:text-green-300 transition-colors">+91 62 6262 3310</a>
+                                        <a href="https://wa.me/916262623304" className="text-green-400 hover:text-green-300 transition-colors">+91 62 6262 3304</a>
                                         <span className="text-white/40 ml-1">(WhatsApp)</span>
                                     </p>
                                 </div>

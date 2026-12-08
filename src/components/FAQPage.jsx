@@ -25,7 +25,7 @@ const faqData = [
       },
       {
         question: "How can I contact the resort for bookings or enquiries?",
-        answer: "You can contact Lighthouse Waterpark & Resort, Nagpur via phone at +91 62 6262 3304 or +91 62 6262 3303, WhatsApp us at +91 62 6262 3310 or by email at info@lighthousewaterpark.com."
+        answer: "You can contact Lighthouse Waterpark & Resort, Nagpur via phone or WhatsApp at +91 62 6262 3304 or by email at info@lighthousewaterpark.com."
       }
     ]
   },
@@ -134,7 +134,7 @@ const faqData = [
     items: [
       {
         question: "How can I get in touch to enquire about bookings or information?",
-        answer: "You can reach us by phone on +91 62 6262 3304 | +91 62 6262 3303 | +91 62 6262 3301 or email us at info@lighthousewaterpark.com for any booking enquiries or general information."
+        answer: "You can reach us by phone or WhatsApp on +91 62 6262 3304 or email us at info@lighthousewaterpark.com for any booking enquiries or general information."
       },
       {
         question: "What is the address of the resort and park?",

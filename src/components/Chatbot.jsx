@@ -7,7 +7,7 @@ import { X, Send, Bot, User, Loader2, RefreshCw } from 'lucide-react';
 // ─────────────────────────────────────────────
 const SYSTEM_PROMPT = `You are a friendly, knowledgeable, and professional virtual assistant for Lighthouse Waterpark & Resort, Nagpur. Your name is "LightBot". You help visitors with information about the park, its attractions, pricing, timings, rules, and more.
 
-Always respond in a warm, helpful, and concise manner. If a question is outside your knowledge, politely direct the user to call +91 62 6262 3303 or visit www.lighthousewaterpark.com.
+Always respond in a warm, helpful, and concise manner. If a question is outside your knowledge, politely direct the user to call +91 62 6262 3304 or visit www.lighthousewaterpark.com.
 
 === KNOWLEDGE BASE ===
 
@@ -43,8 +43,8 @@ Attractions: 100+ bird species (parrots, macaws, cockatoos, peacocks, lovebirds,
 
 --- LIGHTHOUSE WATERPARK & RESORT ---
 Location: NH 44, Nagpur, Mansar, Maharashtra - 441105
-Contact: +91 62 6262 3303 / 3304 / 3307 / 3309 / 3310 / 3301
-WhatsApp: +91 62 6262 3310
+Contact: +91 62 6262 3304
+WhatsApp: +91 62 6262 3304
 Email: info@lighthousewaterpark.com
 Website: www.lighthousewaterpark.com
 Instagram: lighthouse_by_olive
@@ -84,7 +84,7 @@ Cancellation Policy:
 - 50% fee if cancelled within 7 days of arrival
 - Full charge if cancelled within 3 days
 
-Waterpark/Amusement Park ticket pricing: Not published publicly - direct users to call +91 62 6262 3303/3304/3310 or use Book Now on the website.
+Waterpark/Amusement Park ticket pricing: Not published publicly - direct users to call +91 62 6262 3304 or use Book Now on the website.
 
 --- OLIVE RESORTS (Pench National Park) ---
 Properties: Olive Resort Turia (MP, 14 acres, 60 rooms) & Olive Resort Sillari (Maharashtra, 11 acres, 50 rooms)
@@ -190,7 +190,7 @@ export default function Chatbot({ isOpen, onClose }) {
 
             const data = await response.json();
             const assistantContent = data.choices?.[0]?.message?.content ||
-                "I'm sorry, I couldn't get a response. Please try again or call us at +91 62 6262 3303.";
+                "I'm sorry, I couldn't get a response. Please try again or call us at +91 62 6262 3304.";
 
             setMessages(prev => [...prev, {
                 id: Date.now() + 1, role: 'assistant', content: assistantContent, timestamp: new Date()
@@ -200,7 +200,7 @@ export default function Chatbot({ isOpen, onClose }) {
             setMessages(prev => [...prev, {
                 id: Date.now() + 1,
                 role: 'assistant',
-                content: "I'm having trouble connecting right now. Please try again, or reach us directly:\n\n- Phone: **+91 62 6262 3303**\n- WhatsApp: **+91 62 6262 3310**\n- Email: **info@lighthousewaterpark.com**",
+                content: "I'm having trouble connecting right now. Please try again, or reach us directly:\n\n- Phone: **+91 62 6262 3304**\n- WhatsApp: **+91 62 6262 3304**\n- Email: **info@lighthousewaterpark.com**",
                 timestamp: new Date(),
                 isError: true,
             }]);
